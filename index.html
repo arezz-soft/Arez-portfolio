@@ -1,849 +1,414 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Arez~Flix | Home </title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"/>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <title>Arez | Portfolio</title>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
 
-      <!-- For Them color -->
-    <script>
-      (function() {
-        try {
-          const saved = localStorage.getItem('arez_theme');
-          if (saved) {
-            const { bg, accent, searchBg, searchShadow, searchIconColor } = JSON.parse(saved);
-            const root = document.documentElement;
-            root.style.setProperty('--bg-color', bg);
-            root.style.setProperty('--accent-color', accent);
-            root.style.setProperty('--search-bg', searchBg);
-            root.style.setProperty('--search-shadow', searchShadow);
-            root.style.setProperty('--search-icon-color', searchIconColor);
-            document.body.style.backgroundColor = bg;
-          }
-        } catch(e) {}
-      })();
-    </script>
+</head>
+<body>
 
-    <style>
-      /* CSS Variables for theme colors */
-      :root {
-        --bg-color: #1a1a1a;
-        --accent-color: #ff4500;
-        --search-bg: #222;
-        --search-shadow: #ff450066;
-        --search-icon-color: #ff4500;
-      }
+<!-- Moving Background -->
+<div id="particles-js"></div>
 
-      * {
-        margin: 0; padding: 0; box-sizing: border-box;
-      }
-      body {
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        background-color: var(--bg-color);
-        color: #f1f1f1;
-        transition: background-color 0.4s ease, color 0.4s ease;
-        overflow-x: hidden;
-      }
+<!-- Header / Personal Info -->
+<section class="header">
+  <div class="profile-photo" style="background-image: url('Arez-1.jpeg');"></div>
+  <div class="info">
+    <h1><span style="font-size: 60px;">Arez Dler</span></h1>
+    <p> Founder | Developer | Designer <br> Full-Stack Builder</p>
+  </div>
+</section>
 
-      /* Hero section */
-      .hero {
-        background: url('./pictures/log1.png') center/cover no-repeat;
-        height: 520px;
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        margin-bottom: 40px;
-        transition: background 0.4s ease;
-      }
+<!-- About Me Section -->
+<section class="about" id="about">
+  <div class="about-container">
+    <div class="about-text">
+      <h2 class="section-title">About Me</h2>
+      <p><strong>Name : </strong> Arez Dler Qader</p>
+      <p><strong>Occupation : </strong> Computer Engineer </p>
+      <p><strong>Email : </strong> arezdler50@gmail.com</p>
+      <p><strong>Phone : </strong> 0751 703 9790 </p>
+      <p><strong>Location : </strong> Erbil - Mamostayani Zanko</p>
+      <p class="desc">My Name Is <b>Arez Dler Qader</b> , I Live In Erbil , I'm Currently Studying In Lebanon French University <strong>Computer Engineering</strong></p>
+    </div>
+  </div>
+</section>
 
-      .hero::after {
-        content: '';
-        position: absolute;
-        top: 0; left: 0;
-        width: 100%; height: 100%;
-        background: linear-gradient(to bottom, rgba(0,0,0,0.6), rgba(0,0,0,0.9));
-        z-index: 0;
-      }
 
-      .hero h2#heroTitle {
-        position: relative;
-        font-size: 48px;
-        color: var(--accent-color);
-        z-index: 1;
-        transition: color 0.4s ease, transform 0.3s ease;
-      }
+<section class="work-experience-section" id="work">
+  <h2 class="section-title">Work Experience</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h3 class="job-title">Sale Representative</h3>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h3 class="job-title">Marketing</h3>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h3 class="job-title">Social Media</h3>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h3 class="job-title">Data Entry</h3>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h3 class="job-title">Mobile Shop</h3>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h3 class="job-title">Volunteer</h3>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h3 class="job-title">Electrical Work</h3>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h3 class="job-title">Project Manager</h3>
+      </div>
+    </div>
+  </div>
+</section>
 
-      .hero h2:hover {
-        transform: scale(1.05);
-      }
 
-      /* Section titles */
-      .section-title {
-        font-size: 36px;
-        margin: 0 20px 20px;
-        color: var(--accent-color);
-        border-bottom: 2px solid var(--accent-color);
-        display: inline-block;
-        padding-bottom: 6px;
-        transition: color 0.4s ease, border-color 0.4s ease;
-        user-select: none;
-      }
+<!-- Projects -->
 
-      /* Movies grid with shadow background */
-      .movies-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 25px;
-        padding: 20px 40px 60px;
-        background-color: var(--bg-color); /* subtle dark translucent background */
-        box-shadow: 0 0 25px var(--accent-color)66;
-        border-radius: 15px;
-        margin: 0 20px 40px;
-        transition: box-shadow 0.4s ease;
-      }
+<section class="projects">
+  <h2 class="section-title" id="projects">My Projects</h2>
+  <div class="project-grid">
+    <div class="project-image reveal">
+      <img src="Portfolio.png" alt="Portfolio Project" id="project1-image">
+      <div class="project-card">
+        <h3>Portfolio</h3>
+        <p>It's my personal portfolio website, click <b>View!</b></p>
+        <button onclick="window.open('https://Arez.netlify.app', '_self')" >View</button>
+      </div>
+    </div> 
 
-      /* Scroll to top button */
-      #scrollTopBtn {
-        position: fixed;
-        bottom: 30px;
-        right: 30px;
-        display: none;
-        background-color: var(--accent-color);
-        color: white;
-        border: none;
-        padding: 10px 14px;
-        border-radius: 50%;
-        font-size: 18px;
-        cursor: pointer;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
-        transition: transform 0.3s ease, background-color 0.3s ease;
-        user-select: none;
-        z-index: 120;
-      }
+    <div class="project-image reveal">
+      <img src="Arez~Flix.png" alt="Arez~Flix Project" id="project2-image">
+      <div class="project-card ">
+        <h3>Arez~Flix</h3>
+        <p>it's the best website for movie and series, click <b>View!</b></p>
+        <button onclick="window.open('Arez~Flix/index.html', '_blank')" >View</button>
+      </div>
+    </div> 
 
-      #scrollTopBtn:hover {
-        transform: scale(1.2);
-      }
+    <div class="project-image reveal">
+      <img src="LFU~AI.png" alt="LFU~AI Project" id="project3-image">
+      <div class="project-card ">
+        <h3>LFU~AI</h3>
+        <p>it's powerfull AI if you got question ask my AI, click <b>View!</b></p>
+        <button onclick="window.open('https://lfu-ai.my', '_blank')" >View</button>
+      </div>
+    </div> 
 
+    <div class="project-image reveal">
+      <img src="Build~Com.png" alt="Build~Com Project" id="project4-image">
+      <div class="project-card ">
+        <h3>Build~Com</h3>
+        <p>it's the best website for Buying Computer and supplises, click <b>View!</b></p>
+        <button onclick="window.open('work.html', '_blank')" >View</button>
+      </div>
+    </div> 
+
+  </div>
+</section>
+
+<!-- Skills Section -->
+
+
+<section class="skills">
+  <h2 class="section-title" id="skills">Programming Skills</h2>
+  <h2 class="section-title1">Frontend & MS Skills</h2>
+  <div class="skills-grid">
+    <div class="skills-card reveal">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML Logo" style="width:50px;height:50px;margin-bottom:10px;" />
+      <h3 style="color: #ff6200;">HTML</h3>
+      <p>Web Structure</p>
+      <div class="bar">
+        <div style="width:100%;background:#ff6200;height:100%;border-radius:4px;"></div>
+      </div>
+    </div>
+
+    <div class="skills-card reveal">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS Logo" style="width:50px;height:50px;margin-bottom:10px;" />
+      <h3 style="color: #00bbff">CSS</h3>
+      <p>Styling Webpages</p>
+      <div class="bar" >
+        <div style="width:100%;background:#00bbff;height:100%;border-radius:4px;"></div>
+      </div>
+    </div>
+
+    <div class="skills-card reveal">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript Logo" style="width:50px;height:50px;margin-bottom:10px;" />
+      <h3 style="color: #f6ff00">JavaScript</h3>
+      <p>Interactive Scripts</p>
+      <div class="bar" >
+        <div style="width:100%;background:#f6ff00;height:100%;border-radius:4px;"></div>
+      </div>
+    </div>
+
+    <div class="skills-card reveal">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React Logo" style="width:50px;height:50px;margin-bottom:10px;" />
+      <h3 style="color:#00ffff">React</h3>
+      <p>UI Library</p>
+      <div class="bar" >
+        <div style="width:100%;background:#00ffff;height:100%;border-radius:4px;"></div>
+      </div>
+    </div>
+
+    <div class="skills-card reveal">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" alt="Next.js Logo" style="width:50px;height:50px;margin-bottom:10px;" />
+      <h3 style="color: #ffffff">Next.js</h3>
+      <p>Modern Web Apps</p>
+      <div class="bar" >
+        <div style="width:100%;background:#ffffff;height:100%;border-radius:4px;"></div>
+      </div>
+    </div>
+    <div class="skills-card reveal">
+      <img src="https://imgs.search.brave.com/o8X3eEuhoZcvNq4fJGa2C-5SQuh2FcAk46xg62Z2YC0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/bG9nby53aW5lL2Ev/bG9nby9NaWNyb3Nv/ZnRfT2ZmaWNlL01p/Y3Jvc29mdF9PZmZp/Y2UtTG9nby53aW5l/LnN2Zw" alt="MS Office" width="80" height="58">
+      <h3 style="color: #f22121">MS Office</h3>
+      <p>Word • Excel • PowerPoint • Access </p>
+      <div class="bar" >
+        <div style="width:100%;background:#f22121;height:100%;border-radius:4px;"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <h2 class="section-title1">Backend Skills</h2>                   <!------------------->
+
+
+  <div class="skills-grid">
+    <div class="skills-card reveal">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++ Logo" style="width:50px;height:50px;margin-bottom:10px;" />
+      <h3 style="color: #008cff">C++</h3>
+      <p>High Performance & Object Oriented</p>
+      <div class="bar">
+        <div style="width:100%;background:#008cff;height:100%;border-radius:4px;"></div>
+      </div>
+    </div>
+    <div class="skills-card reveal">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" alt="C# Logo" style="width:50px;height:50px;margin-bottom:10px;" />
+      <h3 style="color: #c800ff">C#</h3>
+      <p>Object Oriented</p>
+      <div class="bar">
+        <div style="width:100%;background:#c800ff;height:100%;border-radius:4px;"></div>
+      </div>
+    </div>
+    <div class="skills-card reveal">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js Logo" style="width:50px;height:50px;margin-bottom:10px;" />
+      <h3 style="color: #17b202">Node.js</h3>
+      <p>Backend Runtime</p>
+      <div class="bar">
+        <div style="width:100%;background:#17b202;height:100%;border-radius:4px;"></div>
+      </div>
+    </div>
+    <div class="skills-card reveal">
+      <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="Python" style="width:50px;height:50px;margin-bottom:10px;" />
+      <h3 style="color: #fff200">Python</h3>
+      <p>Programming Language</p>
+      <div class="bar">
+        <div style="width:100%;background:#fff200;height:100%;border-radius:4px;"></div>
+      </div>
+    </div>
+    <div class="skills-card reveal">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="PHP Logo" style="width:50px;height:50px;margin-bottom:10px;" />
+      <h3 style="color: #6367a1">PHP</h3>
+      <p>Server Scripting</p>
+      <div class="bar">
+        <div style="width:100%;background:#6367a1;height:100%;border-radius:4px;"></div>
+      </div>
+    </div>
+    <div class="skills-card reveal">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Matlab_Logo.png" alt="MATLAB" style="width:50px;height:50px;margin-bottom:10px;" />
+      <h3 style="color: #cd640f">MATLAB</h3>
+      <p>Math Software</p>
+      <div class="bar">
+        <div style="width:100%;background:#cd640f;height:100%;border-radius:4px;"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <h2 class="section-title1">Database & Hosting Skills</h2>                 <!------------------->
+
+
+  <div class="skills-grid">
+    <div class="skills-card reveal">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL Logo" style="width:50px;height:50px;margin-bottom:10px;" />
+      <h3 style="color: #1283df">MySQL</h3>
+      <p>Relational DB</p>
+      <div class="bar">
+        <div style="width:100%;background:#1283df;height:100%;border-radius:4px;"></div>
+      </div>
+    </div>
+
+    <div class="skills-card reveal">
+      <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original.svg" alt="MongoDB" style="width:50px;height:50px;margin-bottom:10px;" />
+      <h3 style="color: #028f05">MongoDB</h3>
+      <p>NoSQL Database</p>
+      <div class="bar">
+        <div style="width:100%;background:#028f05;height:100%;border-radius:4px;"></div>
+      </div>
+    </div>
+
+    <div class="skills-card reveal">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" alt="Firebase Logo" style="width:50px;height:50px;margin-bottom:10px;" />
+      <h3 style="color: #ffca28">Firebase</h3>
+      <p>Realtime Database</p>
+      <div class="bar">
+        <div style="width:100%;background:#ffca28;height:100%;border-radius:4px;"></div>
+      </div>
+    </div>
+
+
+    <div class="skills-card reveal">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git Logo" style="width:50px;height:50px;margin-bottom:10px;">
+      <h3 style="color: #f34f29">Git</h3>
+      <p>Version Control</p>
+      <div class="bar" >
+        <div style="width:100%;background:#f34f29;height:100%;border-radius:4px;"></div>
+      </div>
+    </div>
+
+    <div class="skills-card reveal">
+     <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub Logo"  style="width:50px;height:50px;margin-bottom:10px;filter: invert(1);">
+      <h3 style="color: #ffffff">GitHub</h3>
+      <p>Code Repository</p>
+      <div class="bar" >
+        <div style="width:100%;background:#ffffff;height:100%;border-radius:4px;"></div>
+      </div>
+    </div>
+
+    <div class="skills-card reveal
+    ">
+      <img  src="https://logo.svgcdn.com/logos/netlify.svg" alt="Netlify Logo" style="width:70px;height:50px;margin-bottom:10px;" />
+      <h3 style="color: #00ffff">Netlify</h3>
+      <p>Deploy Websites</p>
+      <div class="bar" >
+        <div style="width:100%;background:#00ffff;height:100%;border-radius:4px;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--  certificates -->
+
+<section class="certificates" id="certificates">
+  <h2 class="section-title">Certificates</h2>
+  <div class="certificate-list">
+     <div class="certificate-card reveal" onclick="openModal('Nasa Certificate.jpg')">
+      <img src="Nasa Certificate.jpg" alt="Certificate 6">
+      <h3>NASA International Space Apps Challenges</h3>
+    </div>     
+    <div class="certificate-card reveal" onclick="openModal('Certificate-1 .jpg')">
+      <img src="Certificate-1 .jpg" alt="Certificate 1">
+      <h3>IEEE </h3>
+    </div>          
+    <div class="certificate-card reveal" onclick="openModal('NICE Certificate .jpg')">
+      <img src="NICE Certificate .jpg" alt="Certificate 2">
+      <h3>NICE - 2025</h3>
+    </div>
+    <div class="certificate-card reveal" onclick="openModal('Certificate-2 .jpg')">
+      <img src="Certificate-2 .jpg" alt="Certificate 3">
+      <h3>CIHAN INSTITUTE</h3>
+    </div>
+      <div class="certificate-card reveal" onclick="openModal('Capstone project.jpg')">
+      <img src="Capstone project.jpg" alt="Certificate 5">
+      <h3>Capstone Project</h3>
+    </div> 
+    <div class="certificate-card reveal" onclick="openModal('Nicer club.jpg')">
+      <img src="Nicer club.jpg" alt="Certificate 4">
       
-      @media (max-width: 600px) {
-        .hero {
-          height: 350px;
-        }
-        .hero h2#heroTitle { font-size: 32px; }
-        .section-title { font-size: 24px; }
-      }
+      <h3>Nicer Club</h3>
+    </div>
+  </div>
+</section>
 
-      .featured-section {
-        
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 5px 6px 10px;
-      }
-
-      .featured-title {
-        font-size: 30px;
-        font-weight: bold;
-      }
-
-      .filter-button-wrapper {
-        display: flex;
-        justify-content: flex-end;
-        align-items: center;
-        gap: 12px;
-        padding: 10px 60px 0;
-      }
-
-      .filter-toggle,
-      .remove-filter {
-        background-color: var(--accent-color);
-        border: none;
-        color: white;
-        padding: 10px 18px;
-        border-radius: 8px;
-        cursor: pointer;
-        font-size: 16px;
-        transition: all 0.3s ease;
-      }
-
-      .filter-toggle:hover,
-      .remove-filter:hover {
-        background-color: white;
-        color: var(--accent-color);
-        box-shadow: 0 0 8px var(--accent-color);
-      }
-
-      .remove-filter {
-        display: none;
-      }
-
-      .filter-box {
-        
-        display: none;
-        flex-direction: row;
-        justify-content: space-between;
-        gap: 40px;
-        background-color: var(--bg-color);
-        margin: 20px 60px;
-        padding: 20px;
-        border-radius: 12px;
-        box-shadow: 0 0 14px rgba(0, 0, 0, 0.4);
-        transition: all 0.3s ease;
-        flex-wrap: wrap;
-      }
-
-      .filter-box.show {
-        display: flex;
-      }
-
-      .filter-section {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .filter-section h3 {
-        color: var(--accent-color);
-        margin-bottom: 8px;
-        font-size: 20px;
-        font-size: bold;
-      }
-      
-      .dropdown-btn {
-        background-color: var(--accent-color);
-        color: white;
-        padding: 10px;
-        border-radius: 8px;
-        border: none;
-        cursor: pointer;
-        transition: 0.3s;
-        width: 200px;
-      }
-
-      .dropdown-btn:hover {
-        background-color: white;
-        color: var(--accent-color);
-        box-shadow: 0 0 8px var(--accent-color);
-      }
-
-      .dropdown-list {
-        display: none;
-        background-color: var(--bg-color);
-        margin-top: 10px;
-        border-radius: 8px;
-        padding: 10px;
-        width: 200px;
-        z-index: 10;
-      }
-
-      .dropdown-list span {
-        
-        display: block;
-        padding: 6px 10px;
-        border-radius: 6px;
-        cursor: pointer;
-        color: white;
-        transition: 0.2s;
-      }
-
-      .dropdown-list span:hover {
-        background-color: var(--accent-color);
-      }
+<!-- Modal for enlarged image -->
+<div class="modal" id="certModal" onclick="closeModal()">
+  <img id="modalImg" src="" alt="Certificate">
+</div>
 
 
 
-      @import url('https://fonts.googleapis.com/css2?family=inter:wght@500;600;700&display=swap');
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: 'inter', sans-serif;
-        color: white;
-      }
-      .card{
-          width: 225px;
-          height: 400px;
-          border-radius: 16px;
-          overflow: hidden;
-          position: relative;
-          transition: 0.5s;
-          cursor: pointer;
-      }
-      .card-img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: 0.3s;
-        pointer-events: none;
-        display: block;
-      }
-      .card .layer {
-        position: absolute;
-        width: 100%;
-        height: 75%;
-        bottom: 0;
-        background:linear-gradient(to top,rgba(0, 0, 0, 1), rgba(0, 0, 0, 0)); ;
-        opacity: 0;
-        transition: 0.3s;
-      }
-      .card .info {
-        position: absolute;
-        bottom: -50%;
-        opacity: 0;
-        padding: 15px;
-        transition: 0.5s bottom,1.75s opacity;
-      }
-      .info p {
-        font-size: 14px;
-        margin-bottom: 3px;
-      }
-      .info button {
-        margin-top: 8px;
-        padding: 8px 12px;
-        border-radius: 8px;
-        border: none;
-        background: #490ccc;
-        font-weight: bold;
-      }
-      .card:hover,
-      .card:hover img,
-      .card:hover .layer {
-        transform: scale(1.05);
-      }
-      .card:hover > .layer {
-        opacity: 1;
-      }
-      .card:hover > .info {
-        bottom: 0;
-        opacity: 1;
-      }
-      .play-circle {
-        width: 60px;
-        height: 60px;
-        background:var(--accent-color);
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        position: absolute;
-        left: 78%;
-        bottom: 160px;
-        transform: translate(-50%, -50%) scale(0.7);
-        opacity: 0;
-        transition: opacity 0.3s, transform 0.3s;
-        box-shadow: 0 4px 16px rgba(0,0,0,0.25);
-        z-index: 2;
-      }
-      .card:hover .play-circle {
-        opacity: 1;
-        transform: translateX(-50%) scale(1);
-      }
-      .play-circle i {
-        color: #fff;
-        font-size: 2rem;
-        margin-left: 4px;
-      }
-
-      .series-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-        gap: 1.5rem;
-        padding: 0 2rem 3rem;
-      }
-
-      .series-card {
-        display: flex;
-        background-color: var(--card-bg);
-        border-radius: 12px;
-        overflow: hidden;
-        box-shadow: 0 0 12px rgba(0,0,0,0.4);
-        transition: transform 0.3s ease;
-        cursor: pointer;
-      }
-      .series-card:hover {
-        transform: translateY(-6px);
-        box-shadow: 0 0 20px var(--accent-color);
-      }
-      .series-card img {
-        width: 150px;
-        object-fit: cover;
-      }
-      .series-info {
-        padding: 1rem;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-      }
-      .series-title {
-        font-size: 1.2rem;
-        font-weight: bold;
-        margin-bottom: 0.3rem;
-      }
-      .series-meta {
-        font-size: 0.9rem;
-        opacity: 0.8;
-      }
-      .ratings {
-        display: flex;
-        align-items: center;
-        gap: 0.8rem;
-        margin-top: 0.8rem;
-        font-size: 0.9rem;
-      }
-      .ratings i {
-        margin-right: 0.3rem;
-      }
-      .badge {
-        background: #333;
-        color: #fff;
-        font-size: 0.75rem;
-        padding: 0.2rem 0.6rem;
-        border-radius: 8px;
-        margin-bottom: 0.5rem;
-        display: inline-block;
-      }    
-    </style>
-    <link rel="stylesheet" href="Footer.css">
-    <link rel="stylesheet" href="Header.css">
-  </head>
-  <body>
-    <header>
-      <h1 id="siteTitle">Arez~Flix</h1>
-      <nav id="mainNav"></nav>
-
-
-
-
-    </header>
-
-    <section class="hero">
-      <h2 id="heroTitle">Welcome to Arez~Flix</h2>
-    </section>
-
-    <section>
-      <!-- Featured section -->
-      <div class="featured-section">
-        <h2 class="section-title">Featured Movies</h2>
-        <div class="filter-button-wrapper">
-          <button class="remove-filter">Remove Filter <i class="fas fa-times"></i></button>
-          <button class="filter-toggle">Filter <i class="fas fa-filter"></i></button>
-        </div>
+<!-- Contact Section -->
+<section class="contact-section" id="contact">
+  <h2 class="section-title">Contact Me</h2>
+  <div class="contact-container">
+    <div class="contact-card">
+      <i class="fas fa-phone-alt contact-icon" style="color: green;"></i>
+      <div class="contact-info">
+        <strong style="margin-bottom: 5px; " >Phone</strong>
+        <p>0751 703 7970</p>
       </div>
-
-      <!-- Filter Box -->
-      <div class="filter-box">
-        <div class="filter-section">
-          <h3>Types :  <span style="color: white;" id="selectedType"></span></h3>
-          <button class="dropdown-btn" data-target="types">Select Type</button>
-          <div class="dropdown-list" id="types">
-            <span>English</span>
-            <span>Kurdish</span>
-            <span>Arabic</span>
-            <span>Russian</span>
-            <span>Korean</span>
-            <span>Chinese</span>
-            <span>india</span>
-          </div>
-        </div>
-
-        <div class="filter-section">
-          <h3>Genres :  <span style="color: white;" id="selectedGenre"></span></h3>
-          <button class="dropdown-btn" data-target="genres">Select Genre</button>
-          <div class="dropdown-list" id="genres">
-            <span>Action</span>
-            <span>Animation</span>
-            <span>Comedy</span>
-            <span>Crime</span>
-            <span>Drama</span>
-            <span>Emotional</span>
-            <span>Fantasy</span>
-            <span>History</span>
-            <span>Horror</span>
-            <span>Romantic</span>
-            <span>Sci-fi</span>
-            <span>Thriller</span>
-          </div>
-        </div>
-
-        <div class="filter-section">
-          <h3>Years :  <span style="color: white;" id="selectedYear"></span></h3>
-          <button class="dropdown-btn" data-target="years">Select Year</button>
-          <div class="dropdown-list" id="years">
-            <span>2018</span>
-            <span>2019</span>
-            <span>2020</span>
-            <span>2021</span>
-            <span>2022</span>
-            <span>2023</span>
-            <span>2024</span>
-            <span>2025</span>
-          </div>
-        </div>
+    </div>
+    <div class="contact-card">
+      <i class="fab fa-whatsapp contact-icon" style="color: green;"></i>
+      <div class="contact-info">
+        <strong style="margin-bottom: 5px;">WhatsApp</strong>
+        <a href="https://wa.me/+9647517039790" target="_blank">0751 703 7970</a>
       </div>
-
-      <div class="movies-grid">
-
-        <div class="card" onclick="goToDetails('james-bond')"
-          data-title="James Bond"
-          data-year="2021"
-          data-genre="Action, Spy, Thriller"
-          data-type="English"
-          data-img="james bond.jpeg"
-          data-description="James Bond embarks on a mission to rescue a kidnapped scientist.">
-          <img src="./pictures/James.jpeg" alt="james-bond" class="card-img"/>
-          <div class="layer"></div>
-          <div class="info">
-            <div class="play-circle" style="left: 58%;bottom: 160px;"><i class="fas fa-play"></i></div>
-            <h3>James Bond</h3>
-            <p>Action-Spy-Thriller | 2021</p>
-          </div>
-        </div>
-
-        <div class="card" onclick="goToDetails('avatar')"
-          data-title="Avatar"
-          data-year="2024"
-          data-genre="Sci-Fi"
-          data-type="English"
-          data-img="Avatar.jpeg"
-          data-description="A breathtaking journey into Pandora.">
-          <img src="./pictures/Avatar.jpeg" alt="avatar" class="card-img"/>
-          <div class="layer"></div>
-          <div class="info">
-            <div class="play-circle" style="left: 100%;bottom: 160px;"><i class="fas fa-play"></i></div>   
-            <h3>Avatar</h3>
-            <p>Sci-Fi | 2024</p>
-          </div>                        
-        </div>
-
-        <div class="card" onclick="goToDetails('darling')"
-          data-title="Darling"
-          data-year="2018"
-          data-genre="Fantasy"
-          data-type="English"
-          data-img="dont worry darling.jpeg"
-          data-description="A twisted psychological fantasy of a perfect world.">
-          <img src="./pictures/Darling.jpeg" alt="darling" class="card-img"/>
-          <div class="layer"></div>
-          <div class="info">
-            <div class="play-circle" style="left: 95%;bottom: 160px;"><i class="fas fa-play"></i></div>
-            <h3>Darling</h3>
-            <p>Fantasy | 2018</p>
-          </div>
-        </div>
-
-
-        <div class="card" onclick="goToDetails('inception')"
-          data-title="Inception"
-          data-year="2010"
-          data-genre="Thriller"
-          data-type="English"
-          data-img="Inception.jpg"
-          data-description="A dream within a dream. Mind-bending thriller.">
-          <img src="./pictures/Inception.jpg" alt="inception" class="card-img"/>
-          <div class="layer"></div>
-          <div class="info">
-            <div class="play-circle" style="left: 95%;bottom: 160px;"><i class="fas fa-play"></i></div>
-            <h3>Inception</h3>
-            <p>Thriller | 2010</p>
-          </div>
-        </div>
-
-
-        <div class="card" onclick="goToDetails('frozen')"
-          data-title="Frozen"
-          data-year="2013"
-          data-genre="Animation"
-          data-type="English"
-          data-img="Frozen.jpg"
-          data-description="Let it go! An icy tale of sisterhood.">
-          <img src="./pictures/Frozen.jpg" alt="frozen" class="card-img"/>
-          <div class="layer"></div>
-          <div class="info">
-            <div class="play-circle" style="left: 85%;bottom: 160px;"><i class="fas fa-play"></i></div>
-            <h3>Frozen</h3>
-            <p>Animation | 2013</p>
-          </div>
-        </div>
-
-        <div class="card" onclick="goToDetails('joker')"
-          data-title="Joker"
-          data-year="2019"
-          data-genre="Crime"
-          data-type="English"
-          data-img="Joker.jpg"
-          data-description="How a man became Gotham's most feared villain.">
-          <img src="./pictures/Joker.jpeg" alt="joker" class="card-img"/>
-          <div class="layer"></div>
-          <div class="info">
-            <div class="play-circle" style="left: 100%;bottom: 160px;"><i class="fas fa-play"></i></div>
-            <h3>Joker</h3>
-            <p>Crime | 2019</p>
-          </div>
-        </div>
-
+    </div>
+    <div class="contact-card">
+      <i class="fab fa-facebook contact-icon" style="color: rgb(8, 73, 215);"></i>
+      <div class="contact-info">
+        <strong>Facebook</strong>
+        <a href="https://www.facebook.com/share/171geDUjQZ/?mibextid=wwXIfr" target="_blank">Arez</a>
       </div>
-    </section>
-
-
-    <!-- Series Part -->
-     
-    <section>
-      <h2 class="section-title">Featured Series</h2>
-      <div class="movies-grid">
-
-        <div class="card" onclick="goToDetails('squid-game')"
-          data-title="Squid Game"
-          data-year="2025"
-          data-genre="Action"
-          data-type="Korean"
-          data-img="squid.jpeg"
-          data-description="Hundreds of players compete in deadly children's games.">
-          <img src="./pictures/squid.jpeg" alt="squid-game" class="card-img"/>
-          <div class="layer"></div>
-          <div class="info">
-            <div class="play-circle"><i class="fas fa-play"></i></div>
-            <h3>Squid Game</h3>
-            <p>Action | 2025</p>
-          </div>
-        </div>
-
-        <div class="card" onclick="goToDetails('my-roommate-is-a-gumiho')"
-          data-title="My Roommate is a Gumiho"
-          data-year="2024"
-          data-genre="Fantasy"
-          data-type="Korean"
-          data-img="MY ROM.jpeg"
-          data-description="A romantic fantasy between a fox spirit and a student.">
-          <img src="./pictures/Gumiho.jpeg" alt="my-roommate-is-a-gumiho" class="card-img"/>
-          <div class="layer"></div>
-          <div class="info">
-            <div class="play-circle" style="left: 50%;bottom: 160px;"><i class="fas fa-play"></i></div>
-            <h3>My Roommate is a Gumiho</h3>
-            <p>Fantasy | 2024</p>
-          </div>
-        </div>
-
-        <div class="card" onclick="goToDetails('the-queens-gambit')"
-          data-title="Queen's Gambit"
-          data-year="2025"
-          data-genre="Drama"
-          data-type="English"
-          data-img="the queens gambit.jpeg"
-          data-description="A chess prodigy's rise through genius and struggle.">
-          <img src="./pictures/Gambit.jpeg" alt="the-queens-gambit" class="card-img"/>
-          <div class="layer"></div>
-          <div class="info">
-            <div class="play-circle" style="left: 68%;bottom: 160px;"><i class="fas fa-play"></i></div>
-            <h3>Queen's Gambit</h3>
-            <p>Drama | 2025</p>
-          </div>
-        </div>
-         
-
-        <div class="card" onclick="goToDetails('breaking-bad')"
-          data-title="Breaking Bad"
-          data-year="2025"
-          data-genre="Crime"
-          data-type="English"
-          data-img="B Bad.jpeg"
-          data-description="A chemistry teacher turns into a drug kingpin.">
-          <img src="./pictures/Braking.jpeg" alt="breaking-bad" class="card-img"/>
-          <div class="layer"></div>
-          <div class="info">
-            <div class="play-circle"><i class="fas fa-play"></i></div>
-            <h3>Breaking Bad</h3>
-            <p>Crime | 2025</p>
-          </div>
-        </div>
-
-
-        <div class="card" onclick="goToDetails('w-two-worlds')"
-          data-title="W: Two Worlds"
-          data-year="2020"
-          data-genre="Sci-Fi"
-          data-type="Korean"
-          data-img="W Two world.jpeg"
-          data-description="A woman enters a webtoon world and meets the hero.">
-          <img src="./pictures/2world.jpeg" alt="w-two-worlds" class="card-img"/>
-          <div class="layer"></div>
-          <div class="info">
-            <div class="play-circle" style="left: 75%;bottom: 160px;"><i class="fas fa-play"></i></div>
-            <h3>W: Two Worlds</h3>
-            <p>Si-Fi | 2020</p>
-          </div>
-        </div>
-
-        <div class="card" onclick="goToDetails('the-crown')"
-          data-title="The Crown"
-          data-year="2023"
-          data-genre="History"
-          data-type="English"
-          data-img="The Crown.jpg"
-          data-description="The reign of Queen Elizabeth II through the decades.">
-          <img src="./pictures/Crown.jpg" alt="the-crown" class="card-img"/>
-          <div class="layer"></div>
-          <div class="info">
-            <div class="play-circle" style="left: 95%;bottom: 160px;"><i class="fas fa-play"></i></div>
-            <h3>The Crown</h3>
-            <p>History | 2023</p>
-          </div>
-        </div>
+    </div>
+    <div class="contact-card">
+      <i class="fab fa-telegram contact-icon" style="color: rgb(0, 161, 236);"></i>
+      <div class="contact-info">
+        <strong>Telegram </strong>
+        <a href="https://t.me/Arezzzzzz" target="_blank">Arez</a>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 
 
-    <!--Movie-Series part-->
+<footer class="portfolio-footer">
+  <div class="footer-content">
+    <ul class="footer-nav">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work Experience</a></li>
+      <li><a href="#skills">Programming Skills</a></li>
+      <li><a href="#certificates">Certificates</a></li>
+      <li><a href="#projects">My Projects</a></li>
+      <li><a href="#contact">Contact Me</a></li>
+    </ul>
+    <p>&copy; 2025 Arez Dler | All rights reserved <br> Version - 1.1</p>
+  </div>
+</footer>
 
-    <h2 class="section-title">Featured Movie-Series</h2>
-    <section class="series-grid">
-      
-      <div class="series-card" data-link="test_Working.html">
-        <img src="./pictures/Dc Marvel.jpg" alt="DC Universe">
-        <div class="series-info">
-          <span class="badge">16 Movies</span>
-          <div class="series-title">DC Universe</div>
-          <div class="series-meta">Action | Adventure | Fantasy</div>
-          <div class="ratings">
-            <span><i class="fas fa-fire" style="color:tomato;"></i> 52.3</span>
-            <span><i class="fas fa-star" style="color:gold;"></i> 5.8</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="series-card" data-link="test_Working.html">
-        <img src="./pictures/Alvin.jpg" alt="Marvel Universe">
-        <div class="series-info">
-          <span class="badge">36 Movies</span>
-          <div class="series-title">Alvin </div>
-          <div class="series-meta">Action | Sci-Fi | Fantasy</div>
-          <div class="ratings">
-            <span><i class="fas fa-fire" style="color:tomato;"></i> 70</span>
-            <span><i class="fas fa-star" style="color:gold;"></i> 6.4</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="series-card" data-link="test_Working.html">
-        <img src="./pictures/Panda.jpg" alt="X-Men Series">
-        <div class="series-info">
-          <span class="badge">12 Movies</span>
-          <div class="series-title">kung fu panda</div>
-          <div class="series-meta">Mutants | Action | Sci-Fi</div>
-          <div class="ratings">
-            <span><i class="fas fa-fire" style="color:tomato;"></i> 60.5</span>
-            <span><i class="fas fa-star" style="color:gold;"></i> 6.9</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <footer class="arez-footer">
-      <div class="footer-content">
-        <!-- Left Column -->
-        <div class="footer-brand">
-          <h2>Arez~Flix</h2>
-          <p>Your destination for premium movies and series in all genres.</p>
-          <div class="footer-social">
-            <a href="https://www.facebook.com/share/1AhrbNU3sd/?mibextid=wwXIfr"><i class="fab fa-facebook-f"></i></a>
-            <a href="https://www.instagram.com/arez.dler?igsh=MXhxcjFwZXhmOWR6bA==&utm_source=ig_contact_invite"><i class="fab fa-instagram"></i></a>
-            <a href="https://t.me/Arezzzzzz"><i class="fab fa-telegram"></i></a>
-            <a href="https://wa.me/+9647517039790"><i class="fab fa-whatsapp"></i></a>
-          </div>
-          <div class="team">
-            <div class="team-memberr">
-            <img src="./pictures/Arez.jpg" alt=" Arez Dler " />
-            <div class="team-info">
-              <div class="team-name"> Arez Dler </div>
-              <div class="team-role"> Founder - Developer </div>
-            </div>
-          </div>
-        </div>      
-        </div>
-
-        <!-- Vertical lines between columns -->
-        <div class="footer-column">
-          <h3>Pages</h3>
-          <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="test_Movie.html">Movies</a></li>
-            <li><a href="test_Series.html">Series</a></li>
-            <li><a href="test_Movie-series.html">MovieSeries</a></li>
-            <li><a href="test_Feedback.html">Feedback</a></li>
-            <li><a href="test_about_us.html">About</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-column">
-          <h3>Genres</h3>
-          <ul>
-            <li><a href="test_Working.html">Action</a></li>
-            <li><a href="test_Working.html">Comedy</a></li>
-            <li><a href="test_Working.html">Drama</a></li>
-            <li><a href="test_Working.html">Sci-Fi</a></li>
-            <li><a href="test_Working.html">Romantic</a></li>
-            <li><a href="test_Working.html">Thriller</a></li>
-            <li><a href="test_Working.html">Fantasy</a></li>
-            <li><a href="test_Working.html">Mystery</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-column">
-          <h3>About</h3>
-          <ul>
-            <li><a href="test_about_us.html">About Us</a></li>
-            <li><a href="test_about_us.html">Contact Us</a></li>
-            <li><a href="test_Working.html">Our Team</a></li>
-            <li><a href="test_Working.html">Privacy Policy</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <!--Interface color -->
-
-      <div class="interface-slot">
-        <div class="dropdown">
-          <button class="dropbtn" onclick="toggleDropdown()">Interface <i class="fas fa-cog"></i></button>
-          <div class="dropdown-content" id="myDropdown" style="width: 100px; top: 35px; left: 8px; background-color: var(--bg-color);border-radius: 100%;justify-items: flex-end;">
-            <div class="theme-switcher">
-              <button class="color-btn red" onclick="changeTheme('#1a1a1a', '#ff4500', '#222', '#ff450066', '#ff4500')"></button>
-              <button class="color-btn blue" onclick="changeTheme('#0d1b2a', '#2196f3', '#162a44', '#2196f366', '#2196f3')"></button>
-              <button class="color-btn purple" onclick="changeTheme('#1e1b2e', '#a96dff', '#2b2651', '#a96dff66', '#a96dff')"></button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!-- Horizontal Line -->
-      <hr />
-      <!-- Bottom section -->
-      <div class="footer-bottom">
-        <div class="copyright" style="color: var(--accent-color);">
-          &copy; 2025 Arez~Flix. All Rights Reserved.
-        </div>
-      </div>
-    </footer>
-
-    <button id="scrollTopBtn" title="Scroll to top" onclick="scrollToTop()"><i class="fas fa-arrow-up"></i></button>
-
-    <script src="A-Nav.js"></script>
-    <script src="A-Search.js"></script>
-    <script src="A-Them.js"></script>
-    <script src="A.Filter.js"></script>
-    <Script src="A-Addmovie.js"></Script>
-    <script>
-        function toggleMenu() {
-          document.getElementById('mobileMenu').classList.toggle('show');
-          document.getElementById('mobileSearch').classList.remove('show');
-        }
-
-        function toggleSearch() {
-          document.getElementById('mobileSearch').classList.toggle('show');
-          document.getElementById('mobileMenu').classList.remove('show');
-        }
-    </script>
-
-  </body>
+<script src="script.js"></script>
+</body>
 </html>
