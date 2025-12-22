@@ -1,6 +1,6 @@
 particlesJS("particles-js", {
   particles: {
-    number: { value: 130 },
+    number: { value: 125},
     color: { value: "#00ffff" },
     shape: { type: "circle" },
     opacity: { value: 0.6 },
@@ -18,6 +18,7 @@ particlesJS("particles-js", {
     }
   }
 });
+
 function openModal(src) {
   document.getElementById("modalImg").src = src;
   document.getElementById("certModal").style.display = "flex";
@@ -59,54 +60,6 @@ window.addEventListener('DOMContentLoaded', () => {
     return rect.top <= window.innerHeight - 100 && rect.bottom >= 0;
   }
 
-  function animateSkills() {
-    if (animationStarted) return; // run only once
-    animationStarted = true;
-
-    skillCircles.forEach(circle => {
-      const progress = circle.querySelector('.progress');
-      const percentText = circle.querySelector('.percentage-text');
-      const targetPercent = parseInt(circle.dataset.percent);
-      const radius = 45;
-      const circumference = 2 * Math.PI * radius;
-
-      progress.style.strokeDasharray = `${circumference}`;
-      progress.style.strokeDashoffset = `${circumference}`;
-      progress.style.transition = 'stroke-dashoffset 0.3s ease';
-
-      const duration = 2000;
-      const frameRate = 60;
-      const totalFrames = Math.round((duration / 1000) * frameRate);
-      let currentFrame = 0;
-
-      function animate() {
-        currentFrame++;
-        const progressRatio = currentFrame / totalFrames;
-        const currentPercent = Math.min(progressRatio, 1) * targetPercent;
-        const offset = circumference - (currentPercent / 100) * circumference;
-
-        progress.style.strokeDashoffset = offset;
-        percentText.textContent = `${Math.floor(currentPercent)}%`;
-
-        // color gradient
-        if (currentPercent <= 30) {
-          progress.style.stroke = '#ee1800'; // red
-        } else if (currentPercent <= 60) {
-          progress.style.stroke = '#e96e02'; // orange
-        } else {
-          progress.style.stroke = '#02c654'; // green
-        }
-
-        if (currentFrame < totalFrames) {
-          requestAnimationFrame(animate);
-        } else {
-          percentText.textContent = `${targetPercent}%`;
-        }
-      }
-
-      animate();
-    });
-  }
 
   // Run on scroll
   function onScroll() {
@@ -161,8 +114,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 
-
-
   document.querySelectorAll('.footer-nav a').forEach(link => {
     link.addEventListener('click', function (e) {
       e.preventDefault();
@@ -173,4 +124,31 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   });
+
+  document.addEventListener("DOMContentLoaded", () => {
+
+  // Select ALL elements you want to animate
+  const elements = document.querySelectorAll(".reveal");
+
+  const observer = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+
+          // Delay for one-by-one effect
+          entry.target.style.transitionDelay = `${index * 0.15}s`;
+
+          entry.target.classList.add("show");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.2
+    }
+  );
+
+  elements.forEach(el => observer.observe(el));
+
+});
 
