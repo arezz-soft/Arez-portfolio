@@ -54,108 +54,40 @@ body {
 
 .skills {
   padding: 50px 10%;
-  background: #1a1a1a;                                               /*--------*/
   text-align: center;
 }
 
-.skill {
-  width: 200px;
-  margin: 25px;
-  margin-left: 108px;
-  justify-self:center;
-  align-items: center;
-  justify-content: center;
-}
 .skill i {
   font-size: 2.5rem;
   margin-bottom: 10px;
   color: #00ffff;
 }
-.skill p {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 15px;
-  gap: 15px;
-  font-size: 1.5rem;
-  color: #fff;
-}
+
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-  gap: 40px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 80px;
   justify-items: center;
   align-items: center;
   padding: 30px 0;
 }
 
-.skill-circle {
-  position: relative;
-  width: 160px;
-  height: 160px;
-}
-
-.skill-circle svg {
-  width: 100%;
-  height: 100%;
-  transform: rotate(-90deg);
-}
-
-.skill-circle .bg {
-  fill: none;
-  stroke: #222;
-  stroke-width: 10;
-}
-
-.skill-circle .progress {
-  fill: none;
-  stroke: var(--accent-color, #00ffff);
-  stroke-width: 10;
-  stroke-linecap: round;
-  stroke-dasharray: 282.6;
-  stroke-dashoffset: 282.6;
-  transition: stroke-dashoffset 0.1s linear;
-}
-
-.skill-label {
-  position: absolute;
-  top: 35%;
-  left: 50%;
-  transform: translate(-50%, -10%);
+.skills-card {
+  background: rgba(255, 255, 255, 0.034);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  border-radius: 15px;
+  width: 400px;
   text-align: center;
-  color: #fff;
+  transition: 0.3s;
+  border: 1px solid #00ffff55;
 }
-
-.skill-label img {
-  width: 50px;
-  height: 50px;
-  margin-bottom: 6px;
+.skills-card:hover {
+  box-shadow: 0 0 15px #00ffff77;
 }
-
-.skill-label p {
-  font-size: 0.95rem;
-  font-weight: 500;
+.skills-card h3 {
+  margin-bottom: 10px;
 }
-
-/* New: percentage text in center */
-.percentage-text {
-  position: absolute;
-  top: -15%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: var(--accent-color, #00ffff);
-  pointer-events: none;
-  user-select: none;
-}
-
-.icon {
-  width: 50px;
-  height: 50px;
-  object-fit: contain;
-}
-
 .bar {
   height: 8px;
   background: #333;
@@ -178,9 +110,6 @@ body {
   background: #00ffff;
   animation: fillBar 1.5s ease forwards;
 }
-.bar.Eng::after { width: 60%; }
-.bar.Kurd::after { width: 100%; }
-.bar.Arab::after { width: 50%; }
 
 @keyframes fillBar {
   from { width: 0; }
@@ -200,40 +129,73 @@ body {
   justify-content: center;
   gap: 30px;
 }
-.project-card {
-  background: rgba(255, 255, 255, 0.05);
-  padding: 20px;
+
+.project-image {
+  width: 550px; /* card width */
+  margin: 20px;
   border-radius: 15px;
-  width: 250px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+}
+
+.project-image:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+}
+
+.project-image img {
+  width: 100%;
+  height: 20px; /* fixed height */
+  display: block;
+  height: auto;
+  transition: transform 0.3s;
+}
+
+.project-image:hover img {
+  transform: scale(1.05);
+}
+
+.project-card {
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.034);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
   text-align: center;
-  transition: 0.3s;
-  border: 1px solid #00ffff55;
+  
 }
-.project-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 0 15px #00ffff77;
-}
+
 .project-card h3 {
-  color: #00ffff;
   margin-bottom: 15px;
+  font-size: 26px;
+  color: #00ffff;
+  text-align: left;
 }
+
+.project-card p {
+  font-size: 16px;
+  margin-bottom: 20px;
+  color: #2bd006;
+}
+
 .project-card button {
-  padding: 10px 20px;
   background: #00ffff;
-  color: #000;
+  color: #111111;
   border: none;
-  border-radius: 8px;
+  padding: 8px 16px;
+  border-radius: 6px;
   font-weight: bold;
   cursor: pointer;
-  transition: 0.3s;
+  transition: background 0.3s;
 }
+
 .project-card button:hover {
-  background: #00cccc;
+  background: #007b7b;
 }
 
 .contact-section {
   padding: 60px 20px;
-  background: linear-gradient(to bottom right, #111, #1a1a1a);
   color: #fff;
   text-align: center;
 }
@@ -248,7 +210,8 @@ body {
 }
 
 .contact-card {
-  background: #222;
+  background: rgba(255, 255, 255, 0.034);
+  backdrop-filter: blur(10px);
   padding: 20px 25px;
   border-radius: 15px;
   width: 250px;
@@ -299,7 +262,6 @@ body {
 }
 
 .about {
-  background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
   color: #fff;
   padding: 70px 10%;
   text-align: center;
@@ -308,7 +270,8 @@ body {
 .about-container {
   max-width: 700px;
   margin: auto;
-  background: rgba(255,255,255,0.03);
+  background: rgba(255, 255, 255, 0.034);
+  backdrop-filter: blur(10px);
   padding: 30px;
   border-radius: 15px;
   border: 1px solid #00ffff33;
@@ -339,7 +302,7 @@ body {
 }
 .section-title1 {
   padding-top: 30px;
-  font-size: 25px;
+  font-size: 30px;
   color: #00ffff;
   margin-bottom: 25px;
   animation: fadeInDown 1s ease;
@@ -367,11 +330,12 @@ body {
   gap: 30px;
 }
 .certificate-card {
-  background: rgba(255,255,255,0.05);
+  background: rgba(255, 255, 255, 0.034);
+  backdrop-filter: blur(10px);
   padding: 20px;
   border-radius: 12px;
   border: 1px solid #00ffff44;
-  width: 250px;
+  width: 300px;
   opacity: 0;
   transform: translateY(40px);
   transition: opacity 0.8s ease, transform 0.8s ease;
@@ -387,8 +351,8 @@ body {
 }
 .certificates .certificate-card img {
   width: 100%;
-  height: 160px;
-  object-fit: cover;
+  height: 170px;
+  object-fit: fill;
   border-radius: 10px;
   margin-bottom: 10px;
 }
@@ -442,6 +406,7 @@ body {
   opacity: 0;
   transform: translateY(50px);
   transition: all 1s ease;
+  text-align: center;
 }
 
 /* Dot marker */
@@ -491,7 +456,7 @@ body {
 }
 
 .portfolio-footer {
-  background: #1a1a1a; 
+  backdrop-filter: blur(10px);
   padding: 30px 20px;
   color: #fff;
   text-align: center;
@@ -556,3 +521,15 @@ body {
     gap: 10px;
   }
 }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.6s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
