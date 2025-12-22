@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Arez~Flix | Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"/>
+
+    <!--Boxicons CDN-->
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" >
+    <!--Custom CSS-->
+
+      <!-- For Them color -->
+    <script>
+      (function() {
+        try {
+          const saved = localStorage.getItem('arez_theme');
+          if (saved) {
+            const { bg, accent, searchBg, searchShadow, searchIconColor } = JSON.parse(saved);
+            const root = document.documentElement;
+            root.style.setProperty('--bg-color', bg);
+            root.style.setProperty('--accent-color', accent);
+            root.style.setProperty('--search-bg', searchBg);
+            root.style.setProperty('--search-shadow', searchShadow);
+            root.style.setProperty('--search-icon-color', searchIconColor);
+            document.body.style.backgroundColor = bg;
+          }
+        } catch(e) {}
+      })();
+    </script>
+
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=inter:wght@500;600;700&display=swap');
+      * {
+        font-family: 'inter', sans-serif;
+        color: white;
+      }
+        :root{
+          --bg-color: #1a1a1a;
+          --accent-color: #ff4500;
+          --search-bg: #222;
+          --search-shadow: #ff450066;
+          --search-icon-color: #ff4500;
+          --white: #fff;
+          --black: #000; 
+          --lightBulue: #17a;
+        }
+
+        * {
+          margin: 0; padding: 0; box-sizing: border-box;
+        }
+
+
+        body {
+          background-size: 100% 80%;
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          color: #fff;
+          transition: background-color 0.4s ease, color 0.4s ease;
+          overflow-x: hidden;
+          background: url("./pictures/Back-Signup.jpg") no-repeat center/cover;
+        }
+
+        .center-container {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          min-height: 80vh;
+          justify-content: center;
+        }
+
+
+        .wrapper{
+            position: relative;
+            width: 700px;
+            height: 450px;
+            background: rgba(107, 103, 103, 0.162);
+            backdrop-filter: blur(10px);
+            border: 2px solid black;
+            border-radius: 10px;
+            box-shadow: 0 0 20px black;          /* Add shadow for depth */
+            overflow: hidden;
+            
+        }
+
+
+        .wrapper .form-box{
+            position: absolute;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .wrapper .form-box.login{
+            left: 0;
+            padding: 0 60px 0 40px;
+        }
+
+        .form-box h2{
+            margin-bottom: 10px;
+            position: relative;
+            font-size: 36px;
+            color: var(--accent-color);
+            text-align: center;
+        }
+
+        .form-box h2::after{
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 2px;
+            background: var(--accent-color);
+        }
+
+        .form-box .input-box{
+            position: relative;
+            width: 100%;
+            height: 50px;
+            margin: 25px 0;
+        }
+
+        .input-box input{
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            color: white;
+            font-size: 16px;
+            font-weight: 500;
+            border: none;
+            outline: none;
+            border-bottom: 3px solid white;
+            transition: .5s;
+            padding-right: 23px;
+        }
+
+        .input-box input:focus,
+        .input-box input:valid{
+            border-bottom-color: var(--lightBulue);
+        }
+
+        .input-box label{
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            font-size: 16px;
+            color: white;
+            pointer-events: none;
+            transition: 0.5s;
+        }
+
+
+        .input-box input:focus~label,
+        .input-box input:valid~label{
+            top: -5px;
+            color: var(--lightBulue);
+        }
+
+
+        .input-box i{
+            position: absolute;
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%);
+            font-size: 18px;
+            transition: 0.5s;
+        }
+
+        .input-box input:focus~i,
+        .input-box input:valid~i{
+            color: var(--lightBulue);
+        }
+
+        form button{
+            width: 100%;
+            height: 45px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            outline: none;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        form button:hover{
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+        }
+
+        form .linkTxt{
+            font-size: 14px;
+            color: white;
+            text-align: center;
+            margin: 20px 0 10px;
+        }
+
+        .linkTxt p a{
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .wrapper .form-box.login .animation{
+            transform: translateX(0);
+            transition: 0.7s ease;
+            opacity: 1;
+            filter: blur(0);
+            transition-delay: calc(.1s * var(--j));
+        }
+
+
+        .wrapper.active .form-box.login .animation{
+            transform: translateX(-120%);
+            opacity: 0;
+            filter: blur(10px);
+            transition-delay: calc(.1s * var(--i));
+        }
+
+        .wrapper .info-text{
+            position: absolute;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .wrapper .info-text.login{
+            right: 0;
+            text-align: right;
+            padding: 0 40px 60px 150px;
+
+        }
+
+        .wrapper .info-text h2{
+            font-size: 36px;
+            color: var(--accent-color);
+            line-height: 1.3;
+            text-transform: uppercase;
+        }
+
+        .wrapper .info-text p{
+            font-size: 16px;
+            color: white;
+        }
+
+
+        .wrapper .info-text.login .animation{
+            transform: translateX(0);
+            opacity: 1;
+            filter: blur(0);
+            transition: 0.7s ease;
+            transition-delay: calc(.1s * var(--j));
+        }
+        .wrapper.active .info-text.login .animation{
+            transform: translateX(120px);
+            opacity: 0;
+            filter: blur(10px);
+            transition: 0.7s ease;
+            transition-delay: calc(.1s * var(--i));
+        }
+
+        .wrapper .form-box.register{
+            padding: 0 40px 0 60px;
+            right: 0;
+        }
+
+        .wrapper.active .form-box.register{
+            pointer-events: auto;
+        }
+
+        .wrapper .form-box.register .animation{
+            transform: translateX(120%);
+            opacity: 0;
+            filter: blur(10px);
+            transition: .7s ease;
+            transition-delay: calc(.1s * var(--j));
+        }
+
+        .wrapper.active .form-box.register .animation{
+            transform: translateX(0);
+            opacity: 1;
+            filter: blur(0);
+            transition-delay: calc(.1s * var(--i));
+        }
+
+        .wrapper .info-text.register{
+            left: 0;
+            text-align: left;
+            padding: 0 150px 60px 40px;
+            pointer-events: none;
+        }
+
+        .wrapper.active .info-text.register{
+            pointer-events: auto;
+        }
+
+
+        .wrapper .info-text.register .animation{
+            transform: translateX(-120%);
+            opacity: 0;
+            filter: blur(10px);
+            transition: .7s ease;
+            transition-delay: calc(.1s * var(--j));
+        }
+
+        .wrapper.active .info-text.register .animation{
+            transform: translateX(0);
+            opacity: 1;
+            filter: blur(0);
+            transition-delay: calc(.1s * var(--i));
+        }
+
+
+      @media (max-width: 768px) {
+        body {
+          background-size: cover;
+        }
+
+        .wrapper {
+          width: 95vw;
+          max-width: 400px;
+          min-height: 480px;
+          padding: 25px 20px;
+          border-radius: 12px;
+          backdrop-filter: blur(15px);
+          box-shadow: 0 0 25px rgba(0, 0, 0, 0.75);
+          background: rgba(26, 26, 26, 0.232);
+          margin: 50px auto;
+          position: relative;
+          overflow: visible;
+        }
+
+        /* Stack forms exactly overlapped, no transforms or position changes */
+        .wrapper .form-box {
+          position: absolute !important;
+          top: 0 !important;
+          left: 0 !important;
+          width: 100% !important;
+          height: 100% !important;
+          padding: 0 25px !important;
+          opacity: 0;
+          pointer-events: none;
+          filter: none !important;
+          transform: none !important;
+          transition: opacity 0.4s ease !important;
+        }
+
+        /* Show only active form */
+        .wrapper .form-box.login {
+          opacity: 1;
+          pointer-events: auto;
+        }
+
+        .wrapper.active .form-box.login {
+          opacity: 0;
+          pointer-events: none;
+        }
+
+        .wrapper.active .form-box.register {
+          opacity: 1;
+          pointer-events: auto;
+        }
+
+        /* Hide side info text for mobile */
+        .wrapper .info-text.login,
+        .wrapper .info-text.register {
+          display: none !important;
+        }
+
+        .form-box h2 {
+          font-size: 28px;
+          margin-bottom: 20px;
+        }
+
+        .input-box {
+          height: 45px;
+          margin: 18px 0;
+        }
+
+        .input-box input {
+          font-size: 16px;
+          padding-right: 28px;
+        }
+
+        .input-box label {
+          font-size: 15px;
+        }
+
+        .input-box i {
+          font-size: 18px;
+        }
+
+        form button {
+          height: 48px;
+          font-size: 16px;
+          border-radius: 35px;
+          margin-top: 12px;
+        }
+
+        form button:hover {
+          box-shadow: 0 0 15px var(--accent-color);
+        }
+
+        form .linkTxt {
+          font-size: 14px;
+          margin: 25px 0 15px;
+        }
+
+        .linkTxt p a {
+          font-weight: 700;
+          font-size: 15px;
+          color: var(--accent-color);
+        }
+      }
+
+
+
+
+    </style>
+    <link rel="stylesheet" href="Footer.css">
+    <link rel="stylesheet" href="Header.css">
+  </head>
+  <body>
+    <header>
+      <h1 id="siteTitle">Arez~Flix</h1>
+      <nav id="mainNav"></nav>
+    </header>
+
+    <div class="center-container">
+      <div class="wrapper">
+
+        <div class="form-box login active">
+            <h2 class="title animation" >Login</h2>
+            <form id="loginForm" method="POST" onsubmit="return false;">
+              <div class="input-box animation">
+                <input type="text" id="username" name="username" required />
+                <label for="username">Username</label>
+                <i class='bx bxs-user'></i>
+              </div>
+              <div class="input-box animation">
+                <input type="password" id="password" name="password" required />
+                <label for="password">Password</label>
+                <i class='bx bxs-lock-alt'></i>
+              </div>
+              <button type="submit" class="btn animation">Login</button>
+              <div class="linkTxt animation">
+                <p>Don't have an account? <a href="#" class="register-link">Sign Up</a></p>
+              </div>
+            </form>
+
+        </div>
+
+        <div class="info-text login">
+            <h2 class="animation">Welcome to<br>Login</h2>
+        </div>
+
+        <div class="form-box register">
+
+            <h2 class="title animation" >Sign Up</h2>
+            <form id="signupForm" method="POST" onsubmit="return false;">
+              <div class="input-box animation">
+                <input type="text" id="signupUsername" name="username" required />
+                <label for="signupUsername">Username</label>
+                <i class='bx bxs-user'></i>
+              </div>
+
+              <div class="input-box animation">
+                <input type="email" id="signupEmail" name="email" required />
+                <label for="signupEmail">Email</label>
+                <i class='bx bxs-envelope'></i>
+              </div>
+
+              <div class="input-box animation">
+                <input type="password" id="signupPassword" name="password" required />
+                <label for="signupPassword">Password</label>
+                <i class='bx bxs-lock-alt'></i>
+              </div>
+
+              <button type="submit" class="btn animation">Sign Up</button>
+              <div class="linkTxt animation">
+                <p>Already have an account? <a href="#" class="login-link">Login</a></p>
+              </div>
+            </form>
+
+        </div>
+
+        <div class="info-text register">
+            <h2 class="animation">Welcome to<br> Register</h2>
+        </div>
+      </div>
+    </div>
+
+    <footer class="arez-footer">
+      <div class="footer-content">
+        <!-- Left Column -->
+        <div class="footer-brand">
+          <h2>Arez~Flix</h2>
+          <p>Your destination for premium movies and series in all genres.</p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/share/1AhrbNU3sd/?mibextid=wwXIfr"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/arez.dler?igsh=MXhxcjFwZXhmOWR6bA==&utm_source=ig_contact_invite"><i class="fab fa-instagram"></i></a>
+            <a href="https://t.me/Arezzzzzz"><i class="fab fa-telegram"></i></a>
+            <a href="https://wa.me/+9647517039790"><i class="fab fa-whatsapp"></i></a>
+          </div>
+          <div class="team">
+            <div class="team-memberr">
+              <img src="./pictures/Arez.jpg" alt=" Arez Dler " />
+              <div class="team-info">
+                <div class="team-name"> Arez Dler </div>
+                <div class="team-role"> Founder - Developer </div>
+              </div>
+            </div>
+          </div>      
+        </div> 
+
+        <!-- Vertical lines between columns -->
+        <div class="footer-column">
+          <h3>Pages</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="test_Movie.html">Movies</a></li>
+            <li><a href="test_Series.html">Series</a></li>
+            <li><a href="test_Movie-series.html">MovieSeries</a></li>
+            <li><a href="test_Feedback.html">Feedback</a></li>
+            <li><a href="test_about_us.html">About</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Genres</h3>
+          <ul>
+            <li><a href="test_Working.html">Action</a></li>
+            <li><a href="test_Working.html">Comedy</a></li>
+            <li><a href="test_Working.html">Drama</a></li>
+            <li><a href="test_Working.html">Sci-Fi</a></li>
+            <li><a href="test_Working.html">Romantic</a></li>
+            <li><a href="test_Working.html">Thriller</a></li>
+            <li><a href="test_Working.html">Fantasy</a></li>
+            <li><a href="test_Working.html">Mystery</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>About</h3>
+          <ul>
+            <li><a href="test_about_us.html">About Us</a></li>
+            <li><a href="test_about_us.html">Contact Us</a></li>
+            <li><a href="test_Working.html">Our Team</a></li>
+            <li><a href="test_Working.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+    <!--Interface color -->
+
+      <div class="interface-slot">
+        <div class="dropdown">
+          <button class="dropbtn" onclick="toggleDropdown()">Interface <i class="fas fa-cog"></i></button>
+          <div class="dropdown-content" id="myDropdown" style="width: 100px; top: 35px; left: 8px; background-color: var(--bg-color);border-radius: 100%;justify-items: flex-end;">
+            <div class="theme-switcher">
+              <button class="color-btn red" onclick="changeTheme('#1a1a1a', '#ff4500', '#222', '#ff450066', '#ff4500')"></button>
+              <button class="color-btn blue" onclick="changeTheme('#0d1b2a', '#2196f3', '#162a44', '#2196f366', '#2196f3')"></button>
+              <button class="color-btn purple" onclick="changeTheme('#1e1b2e', '#a96dff', '#2b2651', '#a96dff66', '#a96dff')"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Horizontal Line -->
+      <hr />
+      <!-- Bottom section -->
+      <div class="footer-bottom">
+        <div class="copyright" style="color: var(--accent-color);">
+          &copy; 2025 Arez~Flix. All Rights Reserved.
+        </div>
+      </div>
+    </footer>
+
+    
+    <script src="A-Nav.js"></script>
+    <script src="A-Search.js"></script>
+    <script src="A-Them.js"></script>
+  </body>
+</html>

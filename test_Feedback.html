@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title> Arez~Flix | Feedback</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"/>
+
+      <!-- For Them color -->
+    <script>
+      (function() {
+        try {
+          const saved = localStorage.getItem('arez_theme');
+          if (saved) {
+            const { bg, accent, searchBg, searchShadow, searchIconColor } = JSON.parse(saved);
+            const root = document.documentElement;
+            root.style.setProperty('--bg-color', bg);
+            root.style.setProperty('--accent-color', accent);
+            root.style.setProperty('--search-bg', searchBg);
+            root.style.setProperty('--search-shadow', searchShadow);
+            root.style.setProperty('--search-icon-color', searchIconColor);
+            document.body.style.backgroundColor = bg;
+          }
+        } catch(e) {}
+      })();
+    </script>
+
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=inter:wght@500;600;700&display=swap');
+      * {
+        font-family: 'inter', sans-serif;
+        color: white;
+      }
+      /* CSS Variables for theme colors */
+      :root {
+        --bg-color: #1a1a1a;
+        --accent-color: #ff4500;
+        --search-bg: #222;
+        --search-shadow: #ff450066;
+        --search-icon-color: #ff4500;
+        --primary-bg: #0d0d0d;
+        --text-color: #fff;
+        --card-bg: #1a1a1a;
+      }
+
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--bg-color);
+        color: #f1f1f1;
+        transition: background-color 0.4s ease, color 0.4s ease;
+        overflow-x: hidden;
+      }
+
+
+      @media (max-width: 600px) {
+        .hero h2#heroTitle { font-size: 32px; }
+        .section-title { font-size: 24px; }
+      }
+
+      .feedback-header {
+        color: var(--accent-color);
+        padding: 2rem;
+        font-size: 30px;
+        font-weight: bold;
+      }
+
+      .feedback-section {
+        padding: 5px;
+        max-width: 430px;
+        margin: 10px;
+      }
+
+      .feedback-card {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(12px);
+        border-radius: 1rem;
+        padding: 8px;
+        margin-left: 15px;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+        transition: all 0.4s ease;
+        width: 335px;
+        height: 330px;
+      }
+
+      .feedback-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0 25px var(--accent-color);
+      }
+
+      .feedback-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+
+      .feedback-user {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .user-image {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid var(--accent-color);
+      }
+
+      .user-info {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .user-name {
+        margin: 0;
+        font-size: 20px;
+        color: var(--accent-color);
+      }
+
+      .user-rating i {
+        color: gold;
+        margin-right: 2px;
+        font-size: 20px;
+      }
+
+      .feedback-time {
+        font-size: 0.9rem;
+        color: #aaa;
+      }
+
+      .horizontal-line {
+        height: 2px;
+        background: var(--accent-color);
+        margin: 1px 0;
+        border-radius: 1px;
+      }
+
+      .feedback-text {
+        font-size: 15px;
+        line-height: 1.6;
+        color: #ddd;
+      }
+
+      .movie-preview {
+        display: flex;
+        align-items: center;
+        margin-top: 1.2rem;
+        gap: 1rem;
+      }
+
+      .movie-thumb {
+        width: 60px;
+        height: 90px;
+        object-fit: cover;
+        border-radius: 0.5rem;
+        border: 2px solid var(--accent-color);
+      }
+
+      .watch-btn {
+        background-color: var(--accent-color);
+        color: #fff;
+        padding: 0.6rem 1.2rem;
+        border-radius: 2rem;
+        text-decoration: none;
+        font-weight: bold;
+        transition: background 0.3s ease, transform 0.3s ease;
+      }
+
+      .watch-btn:hover {
+        background-color: #fff;
+        color: var(--accent-color);
+        transform: scale(1.05);
+      }
+
+      @media (max-width: 600px) {
+        .feedback-header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .feedback-time {
+          margin-top: 0.5rem;
+        }
+      }
+
+
+      #feedbackList {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-left: 20px;
+      } 
+
+      .add-feedback-btn {
+        margin: 2rem auto;
+        display: block;
+        background-color: var(--accent-color);
+        color: white;
+        padding: 0.8rem 1.5rem;
+        border: none;
+        border-radius: 0.5rem;
+        font-size: 20px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .add-feedback-btn:hover {
+        transform: scale(1.1);
+      }
+
+      .feedback-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--blur-bg);
+        backdrop-filter: blur(8px);
+        z-index: 10;
+        justify-content: center;
+        align-items: center;
+        animation: fadeIn 0.3s ease-in-out;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.9); }
+        to { opacity: 1; transform: scale(1); }
+      }
+
+      .feedback-form {
+        background: rgba(30, 30, 30, 0.95);
+        padding: 2rem;
+        border-radius: 1rem;
+        width: 90%;
+        max-width: 500px;
+        box-shadow: 0 0 25px var(--accent-color);
+        transition: all 0.3s ease-in-out;
+        transform: scale(1);
+      }
+
+      .feedback-form:hover {
+        transform: scale(1.02);
+      }
+
+      .feedback-form .close-btn {
+        float: right;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--text-color);
+      }
+
+      .feedback-form h2 {
+        margin-bottom: 1.5rem;
+        color: var(--accent-color);
+        text-align: center;
+      }
+
+      .feedback-form label {
+        display: block;
+        margin-bottom: 0.3rem;
+        font-weight: bold;
+        color: var(--accent-color);
+      }
+
+      .feedback-form input,
+      .feedback-form textarea {
+        width: 100%;
+        padding: 0.8rem;
+        margin-bottom: 1rem;
+        border-radius: 0.5rem;
+        border: none;
+        background-color: #2c2c2c;
+        color: white;
+        font-size: 1rem;
+        transition: 0.2s ease;
+      }
+
+      .feedback-form input:focus,
+      .feedback-form textarea:focus {
+        outline: none;
+        background-color: #3a3a3a;
+        box-shadow: 0 0 0 2px var(--accent-color);
+      }
+
+      .feedback-form button {
+        background-color: var(--accent-color);
+        color: white;
+        border: none;
+        padding: 0.7rem 1.5rem;
+        border-radius: 0.5rem;
+        font-size: 1rem;
+        cursor: pointer;
+        display: block;
+        margin: 0 auto;
+        transition: 0.3s;
+      }
+
+      .feedback-form button:hover {
+        transform: scale(1.1);
+      }
+      .rating-stars {
+        display: flex;
+        gap: 0.4rem;
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        cursor: pointer;
+        color: #aaa;
+      }
+
+      .rating-stars i.active {
+        color: gold;
+      }
+    </style>
+    <link rel="stylesheet" href="Footer.css" />
+    <link rel="stylesheet" href="Header.css" />
+  </head>
+  <body>
+    <header>
+      <h1 id="siteTitle">Arez~Flix</h1>
+      <nav id="mainNav"></nav>
+    </header>
+
+    <div class="feedback-header">Feedbacks</div>
+
+
+    <div id="feedbackList"></div>
+
+
+    <footer class="arez-footer" style="margin-top: 25px;">
+      <div class="footer-content">
+        <!-- Left Column -->
+        <div class="footer-brand">
+          <h2>Arez~Flix</h2>
+          <p>Your destination for premium movies and series in all genres.</p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/share/1AhrbNU3sd/?mibextid=wwXIfr"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/arez.dler?igsh=MXhxcjFwZXhmOWR6bA==&utm_source=ig_contact_invite"><i class="fab fa-instagram"></i></a>
+            <a href="https://t.me/Arezzzzzz"><i class="fab fa-telegram"></i></a>
+            <a href="https://wa.me/+9647517039790"><i class="fab fa-whatsapp"></i></a>
+          </div>
+          <div class="team">
+            <div class="team-memberr">
+            <img src="./pictures/Arez.jpg" alt=" Arez Dler " />
+            <div class="team-info">
+              <div class="team-name"> Arez Dler </div>
+              <div class="team-role"> Founder - Developer </div>
+            </div>
+          </div>
+        </div>      
+        </div>
+
+        <!-- Vertical lines between columns -->
+        <div class="footer-column">
+          <h3>Pages</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="test_Movie.html">Movies</a></li>
+            <li><a href="test_Series.html">Series</a></li>
+            <li><a href="test_Movie-series.html">MovieSeries</a></li>
+            <li><a href="test_Feedback.html">Feedback</a></li>
+            <li><a href="test_about_us.html">About</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Genres</h3>
+          <ul>
+            <li><a href="test_Working.html">Action</a></li>
+            <li><a href="test_Working.html">Comedy</a></li>
+            <li><a href="test_Working.html">Drama</a></li>
+            <li><a href="test_Working.html">Sci-Fi</a></li>
+            <li><a href="test_Working.html">Romantic</a></li>
+            <li><a href="test_Working.html">Thriller</a></li>
+            <li><a href="test_Working.html">Fantasy</a></li>
+            <li><a href="test_Working.html">Mystery</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>About</h3>
+          <ul>
+            <li><a href="test_about_us.html">About Us</a></li>
+            <li><a href="test_about_us.html">Contact Us</a></li>
+            <li><a href="test_Working.html">Our Team</a></li>
+            <li><a href="test_Working.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+    <!--Interface color -->
+
+      <div class="interface-slot">
+        <div class="dropdown">
+          <button class="dropbtn" onclick="toggleDropdown()">Interface <i class="fas fa-cog"></i></button>
+          <div class="dropdown-content" id="myDropdown" style="width: 100px; top: 35px; left: 8px; background-color: var(--bg-color);border-radius: 100%;justify-items: flex-end;">
+            <div class="theme-switcher">
+              <button class="color-btn red" onclick="changeTheme('#1a1a1a', '#ff4500', '#222', '#ff450066', '#ff4500')"></button>
+              <button class="color-btn blue" onclick="changeTheme('#0d1b2a', '#2196f3', '#162a44', '#2196f366', '#2196f3')"></button>
+              <button class="color-btn purple" onclick="changeTheme('#1e1b2e', '#a96dff', '#2b2651', '#a96dff66', '#a96dff')"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Horizontal Line -->
+      <hr />
+      <!-- Bottom section -->
+      <div class="footer-bottom">
+        <div class="copyright" style="color: var(--accent-color);">
+          &copy; 2025 Arez~Flix. All Rights Reserved.
+        </div>
+      </div>
+    </footer>
+
+    <Script src="A-Nav.js"></Script>
+    <script src="A-Search.js"></script>
+    <script src="A-Feedback.js"></script>
+    <script src="A-Them.js"></script>
+  </body>
+</html>

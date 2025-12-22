@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Arez~Flix | Series</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"/>
+
+      <!-- For Them color -->
+    <script>
+      (function() {
+        try {
+          const saved = localStorage.getItem('arez_theme');
+          if (saved) {
+            const { bg, accent, searchBg, searchShadow, searchIconColor } = JSON.parse(saved);
+            const root = document.documentElement;
+            root.style.setProperty('--bg-color', bg);
+            root.style.setProperty('--accent-color', accent);
+            root.style.setProperty('--search-bg', searchBg);
+            root.style.setProperty('--search-shadow', searchShadow);
+            root.style.setProperty('--search-icon-color', searchIconColor);
+            document.body.style.backgroundColor = bg;
+          }
+        } catch(e) {}
+      })();
+    </script>
+
+    <style>
+      :root {
+        --bg-color: #1a1a1a;
+        --accent-color: #ff4500;
+        --search-bg: #222;
+        --search-shadow: #ff450066;
+        --search-icon-color: #ff4500;
+      }
+
+      * {
+        margin: 0; padding: 0; box-sizing: border-box;
+      }
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--bg-color);
+        color: #f1f1f1;
+        transition: background-color 0.4s ease, color 0.4s ease;
+        overflow-x: hidden;
+      }
+
+      @media (max-width: 600px) {
+        .section-title { font-size: 24px; }
+      }    
+      .featured-section {
+        
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 5px 6px 10px;
+      }
+
+      .featured-title {
+        font-size: 30px;
+        font-weight: bold;
+      }
+
+      .filter-button-wrapper {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 60px 0;
+      }
+
+      .filter-toggle,
+      .remove-filter {
+        background-color: var(--accent-color);
+        border: none;
+        color: white;
+        padding: 10px 18px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: all 0.3s ease;
+      }
+
+      .filter-toggle:hover,
+      .remove-filter:hover {
+        background-color: white;
+        color: var(--accent-color);
+        box-shadow: 0 0 8px var(--accent-color);
+      }
+
+      .remove-filter {
+        display: none;
+      }
+
+      .filter-box {
+        display: none;
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 40px;
+        background-color: var(--bg-color);
+        margin: 20px 60px;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 0 14px rgba(0, 0, 0, 0.4);
+        transition: all 0.3s ease;
+        flex-wrap: wrap;
+      }
+
+      .filter-box.show {
+        display: flex;
+      }
+
+      .filter-section {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .filter-section h3 {
+        color: var(--accent-color);
+        margin-bottom: 8px;
+        font-size: 20px;
+        font-size: bold;
+      }
+      
+      .dropdown-btn {
+        background-color: var(--accent-color);
+        color: white;
+        padding: 10px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+        width: 200px;
+      }
+
+      .dropdown-btn:hover {
+        background-color: white;
+        color: var(--accent-color);
+        box-shadow: 0 0 8px var(--accent-color);
+      }
+
+      .dropdown-list {
+        display: none;
+        background-color: var(--bg-color);
+        margin-top: 10px;
+        border-radius: 8px;
+        padding: 10px;
+        width: 200px;
+        z-index: 10;
+      }
+
+      .dropdown-list span {
+        
+        display: block;
+        padding: 6px 10px;
+        border-radius: 6px;
+        cursor: pointer;
+        color: white;
+        transition: 0.2s;
+      }
+
+      .dropdown-list span:hover {
+        background-color: var(--accent-color);
+      }
+
+      /* Movies grid with shadow background */
+      .movies-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 25px;
+        padding: 20px 40px 60px;
+        background-color: var(--bg-color); /* subtle dark translucent background */
+        box-shadow: 0 0 25px var(--accent-color)66;
+        border-radius: 15px;
+        margin: 0 20px 40px;
+        transition: box-shadow 0.4s ease;
+      }
+      @import url('https://fonts.googleapis.com/css2?family=inter:wght@500;600;700&display=swap');
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'inter', sans-serif;
+        color: white;
+      }
+      .card{
+          width: 225px;
+          height: 400px;
+          border-radius: 16px;
+          overflow: hidden;
+          position: relative;
+          transition: 0.5s;
+          cursor: pointer;
+      }
+      .card-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: 0.3s;
+        pointer-events: none;
+        display: block;
+      }
+      .card .layer {
+        position: absolute;
+        width: 100%;
+        height: 75%;
+        bottom: 0;
+        background:linear-gradient(to top,rgba(0, 0, 0, 1), rgba(0, 0, 0, 0)); ;
+        opacity: 0;
+        transition: 0.3s;
+      }
+      .card .info {
+        position: absolute;
+        bottom: -50%;
+        opacity: 0;
+        padding: 15px;
+        transition: 0.5s bottom,1.75s opacity;
+      }
+      .info p {
+        font-size: 14px;
+        margin-bottom: 3px;
+      }
+      .info button {
+        margin-top: 8px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: none;
+        background: #490ccc;
+        font-weight: bold;
+      }
+      .card:hover,
+      .card:hover img,
+      .card:hover .layer {
+        transform: scale(1.05);
+      }
+      .card:hover > .layer {
+        opacity: 1;
+      }
+      .card:hover > .info {
+        bottom: 0;
+        opacity: 1;
+      }
+      .play-circle {
+        width: 60px;
+        height: 60px;
+        background:var(--accent-color);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        left: 78%;
+        bottom: 160px;
+        transform: translate(-50%, -50%) scale(0.7);
+        opacity: 0;
+        transition: opacity 0.3s, transform 0.3s;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+        z-index: 2;
+      }
+      .card:hover .play-circle {
+        opacity: 1;
+        transform: translateX(-50%) scale(1);
+      }
+      .play-circle i {
+        color: #fff;
+        font-size: 2rem;
+        margin-left: 4px;
+      }
+
+    </style>
+    <link rel="stylesheet" href="Footer.css">
+    <link rel="stylesheet" href="Header.css">
+  </head>
+  <body>
+    <header>
+      <h1 id="siteTitle">Arez~Flix</h1>
+      <nav id="mainNav"></nav>
+    </header>
+
+   <section>
+      <!-- Featured section -->
+      <div class="featured-section">
+        <h2 class="section-title">Series</h2>
+        <div class="filter-button-wrapper">
+          <button class="remove-filter">Remove Filter <i class="fas fa-times"></i></button>
+          <button class="filter-toggle">Filter <i class="fas fa-filter"></i></button>
+        </div>
+      </div>
+
+      <!-- Filter Box -->
+      <div class="filter-box">
+        <div class="filter-section">
+          <h3>Types :  <span style="color: white;" id="selectedType"></span></h3>
+          <button class="dropdown-btn" data-target="types">Select Type</button>
+          <div class="dropdown-list" id="types">
+            <span>English</span>
+            <span>Kurdish</span>
+            <span>Arabic</span>
+            <span>Russian</span>
+            <span>Korean</span>
+            <span>Chinese</span>
+            <span>india</span>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <h3>Genres :  <span style="color: white;" id="selectedGenre"></span></h3>
+          <button class="dropdown-btn" data-target="genres">Select Genre</button>
+          <div class="dropdown-list" id="genres">
+            <span>Action</span>
+            <span>Animation</span>
+            <span>Comedy</span>
+            <span>Crime</span>
+            <span>Drama</span>
+            <span>Emotional</span>
+            <span>Fantasy</span>
+            <span>History</span>
+            <span>Horror</span>
+            <span>Romantic</span>
+            <span>Sci-fi</span>
+            <span>Thriller</span>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <h3>Years :  <span style="color: white;" id="selectedYear"></span></h3>
+          <button class="dropdown-btn" data-target="years">Select Year</button>
+          <div class="dropdown-list" id="years">
+            <span>2018</span>
+            <span>2019</span>
+            <span>2020</span>
+            <span>2021</span>
+            <span>2022</span>
+            <span>2023</span>
+            <span>2024</span>
+            <span>2025</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="movies-grid">
+
+        <div class="card" onclick="goToDetails('squid-game')"
+          data-title="Squid Game"
+          data-year="2025"
+          data-genre="Action"
+          data-type="Korean"
+          data-img="./pictures/squid.jpeg"
+          data-description="Hundreds of players compete in deadly children's games.">
+          <img src="./pictures/squid.jpeg" alt="Squid Game" class="card-img"/>
+          <div class="layer"></div>
+          <div class="info">
+            <div class="play-circle" style="left: 58%;bottom: 160px;"><i class="fas fa-play"></i></div>
+            <h3>Squid Game</h3>
+            <p>Action | 2025</p>
+          </div>
+        </div>
+
+        <div class="card" onclick="goToDetails('my-roommate-is-a-gumiho')"
+          data-title="My Roommate is a Gumiho"
+          data-year="2024"
+          data-genre="Fantasy"
+          data-type="Korean"
+          data-img="./pictures/Gumiho.jpeg"
+          data-description="A romantic fantasy between a fox spirit and a student.">
+          <img src="./pictures/Gumiho.jpeg" alt="My Roommate is a Gumiho" class="card-img"/>
+          <div class="layer"></div>
+          <div class="info">
+            <div class="play-circle" style="left: 58%;bottom: 160px;"><i class="fas fa-play"></i></div>
+            <h3>My Roommate is a Gumiho</h3>
+            <p>Fantasy | 2024</p>
+          </div>
+        </div>
+
+        <div class="card" onclick="goToDetails('the-queens-gambit')"
+          data-title="Queen's Gambit"
+          data-year="2025"
+          data-genre="Drama"
+          data-type="English"
+          data-img="./pictures/Gambit.jpeg"
+          data-description="A chess prodigy's rise through genius and struggle.">
+          <img src="./pictures/Gambit.jpeg" alt="Queen's Gambit" class="card-img"/>
+          <div class="layer"></div>
+          <div class="info">
+            <div class="play-circle" style="left: 58%;bottom: 160px;"><i class="fas fa-play"></i></div>
+            <h3>Queen's Gambit</h3>
+            <p>Drama | 2025</p>
+          </div>
+        </div> 
+
+        <div class="card" onclick="goToDetails('breaking-bad')"
+          data-title="Breaking Bad"
+          data-year="2025"
+          data-genre="Crime"
+          data-type="English"
+          data-img="./pictures/Braking.jpeg"
+          data-description="A chemistry teacher turns into a drug kingpin.">
+          <img src="./pictures/Braking.jpeg" alt="Breaking Bad" class="card-img"/>
+          <div class="layer"></div>
+          <div class="info">
+            <div class="play-circle" style="left: 58%;bottom: 160px;"><i class="fas fa-play"></i></div> 
+            <h3>Breaking Bad</h3>
+            <p>Crime | 2025</p>
+          </div>
+        </div>
+
+        <div class="card" onclick="goToDetails('w-two-worlds')"
+          data-title="W: Two Worlds"
+          data-year="2020"
+          data-genre="Sci-Fi"
+          data-type="Korean"
+          data-img="./pictures/2world.jpeg"
+          data-description="A woman enters a webtoon world and meets the hero.">
+          <img src="./pictures/2world.jpeg" alt="W Two Worlds" class="card-img"/>
+          <div class="layer"></div>
+          <div class="info">
+            <div class="play-circle" style="left: 58%;bottom: 160px;"><i class="fas fa-play"></i></div>
+            <h3>W: Two Worlds</h3>
+            <p>Si-Fi | 2020</p>
+          </div>
+        </div>
+
+        <div class="card" onclick="goToDetails('the-crown')"
+          data-title="The Crown"
+          data-year="2023"
+          data-genre="History"
+          data-type="English"
+          data-img="./pictures/Crown.jpg"
+          data-description="The reign of Queen Elizabeth II through the decades.">
+          <img src="./pictures/Crown.jpg" alt="The Crown" class="card-img"/>
+          <div class="layer"></div>
+          <div class="info">
+            <div class="play-circle" style="left: 58%;bottom: 160px;"><i class="fas fa-play"></i></div>
+            <h3>The Crown</h3>
+            <p>History | 2023</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+    <footer class="arez-footer">
+      <div class="footer-content">
+        <!-- Left Column -->
+        <div class="footer-brand">
+          <h2>Arez~Flix</h2>
+          <p>Your destination for premium movies and series in all genres.</p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/share/1AhrbNU3sd/?mibextid=wwXIfr"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/arez.dler?igsh=MXhxcjFwZXhmOWR6bA==&utm_source=ig_contact_invite"><i class="fab fa-instagram"></i></a>
+            <a href="https://t.me/Arezzzzzz"><i class="fab fa-telegram"></i></a>
+            <a href="https://wa.me/+9647517039790"><i class="fab fa-whatsapp"></i></a>
+          </div>
+          <div class="team">
+            <div class="team-memberr">
+            <img src="./pictures/Arez.jpg" alt=" Arez Dler " />
+            <div class="team-info">
+              <div class="team-name"> Arez Dler </div>
+              <div class="team-role"> Founder - Developer </div>
+            </div>
+          </div>
+        </div>      
+        </div>
+
+        <!-- Vertical lines between columns -->
+        <div class="footer-column">
+          <h3>Pages</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="test_Movie.html">Movies</a></li>
+            <li><a href="test_Series.html">Series</a></li>
+            <li><a href="test_Movie-series.html">MovieSeries</a></li>
+            <li><a href="test_Feedback.html">Feedback</a></li>
+            <li><a href="test_about_us.html">About</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Genres</h3>
+          <ul>
+            <li><a href="test_Working.html">Action</a></li>
+            <li><a href="test_Working.html">Comedy</a></li>
+            <li><a href="test_Working.html">Drama</a></li>
+            <li><a href="test_Working.html">Sci-Fi</a></li>
+            <li><a href="test_Working.html">Romantic</a></li>
+            <li><a href="test_Working.html">Thriller</a></li>
+            <li><a href="test_Working.html">Fantasy</a></li>
+            <li><a href="test_Working.html">Mystery</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>About</h3>
+          <ul>
+            <li><a href="test_about_us.html">About Us</a></li>
+            <li><a href="test_about_us.html">Contact Us</a></li>
+            <li><a href="test_Working.html">Our Team</a></li>
+            <li><a href="test_Working.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+    <!--Interface color -->
+
+      <div class="interface-slot">
+        <div class="dropdown">
+          <button class="dropbtn" onclick="toggleDropdown()">Interface <i class="fas fa-cog"></i></button>
+          <div class="dropdown-content" id="myDropdown" style="width: 100px; top: 35px; left: 8px; background-color: var(--bg-color);border-radius: 100%;justify-items: flex-end;">
+            <div class="theme-switcher">
+              <button class="color-btn red" onclick="changeTheme('#1a1a1a', '#ff4500', '#222', '#ff450066', '#ff4500')"></button>
+              <button class="color-btn blue" onclick="changeTheme('#0d1b2a', '#2196f3', '#162a44', '#2196f366', '#2196f3')"></button>
+              <button class="color-btn purple" onclick="changeTheme('#1e1b2e', '#a96dff', '#2b2651', '#a96dff66', '#a96dff')"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Horizontal Line -->
+      <hr />
+      <!-- Bottom section -->
+      <div class="footer-bottom">
+        <div class="copyright" style="color: var(--accent-color);">
+          &copy; 2025 Arez~Flix. All Rights Reserved.
+        </div>
+      </div>
+    </footer>
+    <script src="A-Nav.js"></script>
+    <script src="A-Search.js"></script>
+    <script src="A-Them.js"></script>
+    <script src="A.Filter.js"></script>
+  </body>
+</html>

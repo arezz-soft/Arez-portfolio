@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arez~Flix | Admin </title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"/>
+
+      <!-- For Them color -->
+    <script>
+      (function() {
+        try {
+          const saved = localStorage.getItem('arez_theme');
+          if (saved) {
+            const { bg, accent, searchBg, searchShadow, searchIconColor } = JSON.parse(saved);
+            const root = document.documentElement;
+            root.style.setProperty('--bg-color', bg);
+            root.style.setProperty('--accent-color', accent);
+            root.style.setProperty('--search-bg', searchBg);
+            root.style.setProperty('--search-shadow', searchShadow);
+            root.style.setProperty('--search-icon-color', searchIconColor);
+            document.body.style.backgroundColor = bg;
+          }
+        } catch(e) {}
+      })();
+    </script>
+
+  <style>
+    :root {
+      --bg-color: #1a1a1a;
+      --accent-color: #ff4500;
+      --search-bg: #222;
+      --search-shadow: #ff450066;
+      --search-icon-color: #ff4500;
+    }
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-color);
+      color: #f1f1f1;
+      transition: background-color 0.4s ease, color 0.4s ease;
+      overflow-x: hidden;
+    }
+
+    .user-layout {
+      display: flex;
+      max-width: 1400px;
+      margin: 40px auto 0 auto;
+      gap: 40px;
+      min-height: 600px;
+    }
+    .user-sidebar {
+      background: var(--search-bg);
+      border-radius: 1.2rem;
+      box-shadow: 0 0 12px rgba(0,0,0,0.3);
+      min-width: 220px;
+      padding: 30px 0 30px 0;
+      height: fit-content;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 20px;
+    }
+    .sidebar-menu {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      width: 100%;
+    }
+    .sidebar-menu li {
+      padding: 16px 0 16px 30px;
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 500;
+      cursor: pointer;
+      border-left: 4px solid transparent;
+      transition: background 0.2s, color 0.2s, border 0.2s;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sidebar-menu li.active {
+      color: var(--accent-color);
+      background: var(--search-shadow);
+      border-left: 4px solid var(--accent-color);
+    }
+    .user-main {
+      margin-top: 40px;
+      margin-bottom: 25px;
+      flex: 1;
+      border-radius: 1.2rem;
+      padding: 4px 40px 3px 4px;
+      position: relative;
+      min-width: 0;
+    }
+    .profile-title {
+      position:absolute;
+      top:-70px;
+      left:-35px;
+      z-index:10;
+      color:#fff;
+      padding:8px 32px;
+      border-radius:1.2rem;
+      font-size:2.2rem;
+      font-weight:bold;
+    }
+
+    .custom-line {
+      height: 2px;
+      background: var(--accent-color);
+      border: none;
+      width: 100%;
+      border-radius: 50px;
+      box-shadow: 0 0 8px var(--accent-color);
+      transition: all 0.3s ease-in-out;
+      margin-bottom: 15px;
+    }
+    .profile-cover-img {
+      width: 100%;
+      height: 350px;
+      border-radius: 1rem;
+      overflow: hidden;
+      margin-bottom: -60px;
+      position: relative;
+      background: #222;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .profile-cover-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 1rem;
+    }
+    .profile-pic-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+      margin-bottom: 20px;
+    }
+          
+    .profile-pic {   
+      width: 180px;
+      height: 180px;
+      border-radius: 25%;
+      border: 4px solid var(--accent-color);
+      object-fit: cover;
+      background: var(--search-bg);
+      margin-top: -20px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.2);
+    }
+    .profile-fields-row {
+      display: flex;
+      gap: 30px;
+      margin-bottom: 10px;
+      align-items: center;
+      justify-content: flex-start;
+    }
+    .field-label {
+      color: var(--accent-color);
+      font-weight: bold;
+      font-size: 1.1rem;
+      min-width: 100px;
+    }
+    .field-value {
+      color: #fff;
+      font-size: 1.1rem;
+      background: var(--search-bg);
+      border-radius: 0.7rem;
+      padding: 8px 18px;
+      min-width: 180px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+    .password-form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .field-input {
+      background: var(--search-bg);
+      border: 1px solid #444;
+      border-radius: 0.5rem;
+      padding: 10px 15px;
+      color: #fff;
+      font-size: 1rem;
+      transition: border 0.3s ease;
+    }
+    .field-input:focus {
+      border: 1px solid var(--accent-color);
+      outline: none;
+    }
+    .action-btn {
+      background: var(--accent-color);
+      color: #fff;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.3s ease;
+    }
+    @media (max-width: 500px) {
+      .user-layout {
+        flex-direction: column;
+        gap: 20px;
+        max-width: 98vw;
+      }
+      .user-main {
+        padding: 20px 10px 20px 10px;
+        margin-left: 20px;
+        margin-right: 20px;
+      }
+      .user-sidebar {
+        min-width: 0;
+        width: 100%;
+        flex-direction: column;
+        justify-content: center;
+        align-items: stretch;
+        padding: 20px 10px;
+        margin-top: 0;
+        box-shadow: none;
+        border-radius: 15px;
+      }
+      .sidebar-menu {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+      }
+      .sidebar-menu li {
+        padding: 10px 18px;
+        margin-bottom: 0;
+        border-left: none;
+        border-bottom: 4px solid transparent;
+      }
+      .sidebar-menu li.active {
+        border-bottom: 4px solid var(--accent-color);
+        border-left: none;
+      }
+    }
+    @media (max-width: 600px) {
+      .user-main {
+        padding: 10px 2px 10px 2px;
+      }
+      .profile-title {
+        font-size: 1.3rem;
+      }
+      .profile-pic {
+        width: 70px;
+        height: 70px;
+        margin-top: -30px;
+      }
+      .profile-cover-img {
+        height: 130px;
+        margin-bottom: -3px;
+      }
+      .profile-fields-row {
+        gap: 10px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .field-label, .field-value {
+        min-width: 0;
+        font-size: 1rem;
+        padding: 6px 10px;
+      }
+    }
+    .Admin {
+      font-size: 40px;
+      font-weight: bold;
+      color: var(--accent-color);
+      transition: color 0.4s ease;
+      user-select: none;
+      margin-top: 40px;
+      margin-left: 40px;
+    }
+
+    .stat-box {
+      background: #1f1f1f;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px var(--accent-color);
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+
+    .stat-box h2 {
+      font-size: 20px;
+      margin: 0;
+    }
+
+    .see-users-btn {
+      margin-left: 20px;
+      padding: 10px 20px;
+      background-color: var(--accent-color);
+      color: #000;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .see-users-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .users-container {
+      display: none;
+      margin-top: 20px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .user-card {
+      background: #1e1e1e;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 8px var(--accent-color);
+      width: 220px;
+      text-align: center;
+      position: relative;
+      transition: transform 0.3s;
+    }
+
+    .user-card:hover {
+      transform: scale(1.03);
+    }
+
+    .user-img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+      border: 3px solid var(--accent-color);
+    }
+
+    .user-name {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .user-role {
+      font-size: 15px;
+      color: #ccc;
+      position: relative;
+    }
+
+    .edit-icon {
+      margin-left: 8px;
+      font-size: 14px;
+      color: var(--accent-color);
+      cursor: pointer;
+    }
+
+    .role-input {
+      width: 80%;
+      padding: 4px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: none;
+    }
+
+    .save-role-btn {
+      margin-top: 8px;
+      background-color: var(--accent-color);
+      border: none;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #000;
+    }
+  </style>
+  <link rel="stylesheet" href="Footer.css">
+  <link rel="stylesheet" href="Header.css">
+  <link rel="stylesheet" href="A-Admin-M.css">
+</head>
+<body>
+  <header>
+    <h1 id="siteTitle">Arez~Flix</h1>
+    <nav id="mainNav"></nav>
+  </header>
+  <div class="Admin"> Admin Dashbord</div>
+  <div class="user-layout">
+    <aside class="user-sidebar">
+      <ul class="sidebar-menu">
+        <li class="active"><i class="fas fa-user-tie"></i> Manager Profile</li>
+        <li><i class="fas fa-lock"></i> Password</li>
+        <li><i class="fas fa-users"></i> Users</li>
+        <li><i class="fas fa-film"></i> Movies</li>
+        <li><i class="fas fa-tv"></i> Series</li>
+        <li><i class="fas fa-film"></i> Movie-series</li>
+        <li><i class="fas fa-cog"></i> Setting</li>
+      </ul>
+    </aside>
+    
+    <main class="user-main">
+      
+      <div id="profile-section" class="profile-section" style="position:relative;">
+        <div class="profile-title"> Manager Profile</div>
+        <hr class="custom-line" />
+        <div class="profile-cover-img" style="position:relative;">
+          <img id="coverImg" src="./pictures/log1.png" alt="Cover" />
+        </div>
+        <div class="profile-pic-box" style="position:relative;">
+          <img id="profileImg" src="./pictures/Arez.jpg" alt="Profile" class="profile-pic" />
+          <input type="file" id="profileInput" accept="image/*" style="display:none;" />
+          <button type="button" id="profileUploadBtn" style="position:absolute;left:50%;transform:translateX(-50%);bottom:-10px;background:#eee;color:#222;border:none;border-radius:1.2rem;padding:8px 18px;cursor:pointer;display:flex;align-items:center;gap:7px;font-size:12px;font-weight:bold;box-shadow:0 2px 8px rgba(0,0,0,0.12);">
+            <i class="fas fa-upload" style="font-size:1.1em;"></i>
+            Change
+          </button>
+        </div>
+        <!-- Profile Form: Full Name & Username side-by-side, Email & Bio below -->
+        <form class="profile-form" style="max-width:500px;margin:30px auto 0 auto;display:flex;flex-direction:column;gap:18px;">
+          <div class="profile-fields-row">
+            <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
+              <label class="field-label" for="fullname">Full Name</label>
+              <input class="field-input" type="text" id="fullname" name="fullname" required />
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
+              <label class="field-label" for="username">Username</label>
+              <input class="field-input" type="text" id="username" name="username" required />
+            </div>
+          </div>
+          <div class="profile-fields-row">
+            <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
+              <label class="field-label" for="email">Email Address</label>
+              <input class="field-input" type="email" id="email" name="email" required />
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
+              <label class="field-label" for="bio">Bio</label>
+              <textarea class="field-input" id="bio" name="bio" rows="2" placeholder="Write something about yourself..."></textarea>
+            </div>
+          </div>
+          <input class="action-btn" type="submit" value="Save Changes" />
+        </form>
+      </div>
+      <div id="password-section" class="profile-section" style="display:none;">
+        <div class="profile-title" style="top: -40px;">Change Password</div>
+        <hr class="custom-line" />
+        <form class="password-form" style="max-width:400px;margin:auto;">
+          <div style="margin-bottom:18px;">
+            <label class="field-label" for="oldpass">Old Password</label>
+            <input class="field-input" type="password" id="oldpass" placeholder="Enter old password" />
+          </div>
+          <div style="margin-bottom:18px;">
+            <label class="field-label" for="newpass">New Password</label>
+            <input class="field-input" type="password" id="newpass" placeholder="Enter new password" />
+          </div>
+          <div style="margin-bottom:18px;">
+            <label class="field-label" for="confirmpass">Confirm Password</label>
+            <input class="field-input" type="password" id="confirmpass" placeholder="Confirm new password" />
+          </div>
+          <button class="action-btn" type="button" id="savePasswordBtn">Save Password</button>
+        </form>
+      </div>
+
+      <div id="Users-section" class="profile-section" style="display:none;">
+        <div class="profile-title" style="top: -40px;">Users</div>
+        <hr class="custom-line" />
+          <div class="stat-box">
+            <h2>Total Users : <span id="userCount"> 0</span></h2>
+          </div>
+          <button class="see-users-btn" onclick="toggleUsers()">See Users</button>
+          <div class="users-container" id="usersContainer">
+            <!-- User cards will be inserted here -->
+          </div>
+      </div>
+
+      <div id="Movies-section" class="profile-section" style="display:none;">
+        <div class="profile-title" style="top: -40px;">Movies</div>
+        <hr class="custom-line" />
+      </div>
+
+      <div id="Series-section" class="profile-section" style="display:none;">
+        <div class="profile-title" style="top: -40px;">Series</div>
+        <hr class="custom-line" />
+        <div style="color:#aaa;padding:30px 0;text-align:center;">series will appear here.</div>
+      </div>
+      <div id="Movie-Series-section" class="profile-section" style="display:none;">
+        <div class="profile-title" style="top: -40px;">Movie-series</div>
+        <hr class="custom-line" />
+        <div style="color:#aaa;padding:30px 0;text-align:center;">Movie-series will appear here.</div>
+      </div>      
+      <div id="setting-section" class="profile-section" style="display:none;">
+        <div class="profile-title" style="top: -40px;">Settings</div>
+        <hr class="custom-line" />
+        <div style="color:#aaa;padding:30px 0;text-align:center;">Add-movies options will appear here.</div>
+    </main>
+  </div>
+
+  <footer class="arez-footer">
+    <div class="footer-content">
+      <!-- Left Column -->
+      <div class="footer-brand">
+        <h2>Arez~Flix</h2>
+        <p>Your destination for premium movies and series in all genres.</p>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/share/1AhrbNU3sd/?mibextid=wwXIfr"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/arez.dler?igsh=MXhxcjFwZXhmOWR6bA==&utm_source=ig_contact_invite"><i class="fab fa-instagram"></i></a>
+          <a href="https://t.me/Arezzzzzz"><i class="fab fa-telegram"></i></a>
+          <a href="https://wa.me/+9647517039790"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <div class="team">
+          <div class="team-memberr">
+          <img src="./pictures/Arez.jpg" alt=" Arez Dler " />
+          <div class="team-info">
+            <div class="team-name"> Arez Dler </div>
+            <div class="team-role"> Founder - Developer </div>
+          </div>
+        </div>
+      </div>      
+      </div>
+
+      <!-- Vertical lines between columns -->
+      <div class="footer-column">
+        <h3>Pages</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="test_Movie.html">Movies</a></li>
+          <li><a href="test_Series.html">Series</a></li>
+          <li><a href="test_Movie-series.html">MovieSeries</a></li>
+          <li><a href="test_Feedback.html">Feedback</a></li>
+          <li><a href="test_about_us.html">About</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        
+        <h3>Genres</h3>
+        <ul>
+          <li><a href="test_Working.html">Action</a></li>
+          <li><a href="test_Working.html">Comedy</a></li>
+          <li><a href="test_Working.html">Drama</a></li>
+          <li><a href="test_Working.html">Sci-Fi</a></li>
+          <li><a href="test_Working.html">Romantic</a></li>
+          <li><a href="test_Working.html">Thriller</a></li>
+          <li><a href="test_Working.html">Fantasy</a></li>
+          <li><a href="test_Working.html">Mystery</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>About</h3>
+        <ul>
+          <li><a href="test_about_us.html">About Us</a></li>
+          <li><a href="test_about_us.html">Contact Us</a></li>
+          <li><a href="test_Working.html">Our Team</a></li>
+          <li><a href="test_Working.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+  <!--Interface color -->
+
+    <div class="interface-slot">
+      <div class="dropdown">
+        <button class="dropbtn" onclick="toggleDropdown()">Interface <i class="fas fa-cog"></i></button>
+          <div class="dropdown-content" id="myDropdown" style="width: 100px; top: 35px; left: 8px; background-color: var(--bg-color);border-radius: 100%;justify-items: flex-end;">
+          <div class="theme-switcher">
+            <button class="color-btn red" onclick="changeTheme('#1a1a1a', '#ff4500', '#222', '#ff450066', '#ff4500')"></button>
+            <button class="color-btn blue" onclick="changeTheme('#0d1b2a', '#2196f3', '#162a44', '#2196f366', '#2196f3')"></button>
+            <button class="color-btn purple" onclick="changeTheme('#1e1b2e', '#a96dff', '#2b2651', '#a96dff66', '#a96dff')"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Horizontal Line -->
+    <hr />
+    <!-- Bottom section -->
+    <div class="footer-bottom">
+      <div class="copyright" style="color: var(--accent-color);">
+        &copy; 2025 Arez~Flix. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  
+  <script>
+    // Sidebar menu switching
+    const menuItems = document.querySelectorAll('.sidebar-menu li');
+    const sections = {
+      0: document.getElementById('profile-section'),
+      1: document.getElementById('password-section'),
+      2: document.getElementById('Users-section'),
+      3: document.getElementById('Movies-section'),
+      4: document.getElementById('Series-section'),
+      5: document.getElementById('Movie-Series-section'),
+      6: document.getElementById('setting-section')
+    };
+    menuItems.forEach((item, idx) => {
+      item.addEventListener('click', function() {
+        menuItems.forEach(i => i.classList.remove('active'));
+        item.classList.add('active');
+        Object.values(sections).forEach(sec => sec.style.display = 'none');
+        sections[idx].style.display = '';
+      });
+    });
+    // Profile form database logic
+function loadUserProfile() {
+  const user = JSON.parse(localStorage.getItem('userProfile')) || {
+    fullname: 'Arez Dler',
+    username: 'arez1',
+    email: 'arez@example.com',
+    bio: 'Movie lover, developer, and founder of Arez~Flix.',
+    coverImg: '',
+    profileImg: ''
+  };
+  document.getElementById('fullname').value = user.fullname;
+  document.getElementById('username').value = user.username;
+  document.getElementById('email').value = user.email;
+  document.getElementById('bio').value = user.bio;
+  if(user.coverImg) document.getElementById('coverImg').src = user.coverImg;
+  if(user.profileImg) document.getElementById('profileImg').src = user.profileImg;
+}
+function saveUserProfile(e) {
+  e.preventDefault();
+  const user = JSON.parse(localStorage.getItem('userProfile')) || {};
+  user.fullname = document.getElementById('fullname').value;
+  user.username = document.getElementById('username').value;
+  user.email = document.getElementById('email').value;
+  user.bio = document.getElementById('bio').value;
+  user.coverImg = document.getElementById('coverImg').src;
+  user.profileImg = document.getElementById('profileImg').src;
+  localStorage.setItem('userProfile', JSON.stringify(user));
+  alert('Profile saved!');
+}
+function handleImageUpload(inputId, imgId, key) {
+  const input = document.getElementById(inputId);
+  input.addEventListener('change', function() {
+    const file = input.files[0];
+    if(file) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById(imgId).src = e.target.result;
+        // Save to localStorage
+        const user = JSON.parse(localStorage.getItem('userProfile')) || {};
+        user[key] = e.target.result;
+        localStorage.setItem('userProfile', JSON.stringify(user));
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+}
+document.addEventListener('DOMContentLoaded', function() {
+  renderNav();
+  loadUserProfile();
+  // Use document.getElementById for upload buttons, regardless of parent
+  var profileForm = document.querySelector('.profile-form');
+  if (profileForm) {
+    profileForm.addEventListener('submit', saveUserProfile);
+  }
+  var coverBtn = document.getElementById('coverUploadBtn');
+  var coverInput = document.getElementById('coverInput');
+  if (coverBtn && coverInput) {
+    coverBtn.onclick = function() {
+      coverInput.click();
+    };
+    handleImageUpload('coverInput', 'coverImg', 'coverImg');
+  }
+  var profileBtn = document.getElementById('profileUploadBtn');
+  var profileInput = document.getElementById('profileInput');
+  if (profileBtn && profileInput) {
+    profileBtn.onclick = function() {
+      profileInput.click();
+    };
+    handleImageUpload('profileInput', 'profileImg', 'profileImg');
+  }
+});
+// ...existing code...
+
+
+// Call renderUserFeedbacks when feedback section is shown
+document.addEventListener('DOMContentLoaded', function() {
+  // ...existing code...
+  const menuItems = document.querySelectorAll('.sidebar-menu li');
+  menuItems.forEach((item, idx) => {
+    item.addEventListener('click', function() {
+      // ...existing code...
+      if (idx === 2) {
+        renderUserFeedbacks();
+      }
+    });
+  });
+});
+// ...existing code...
+
+
+document.getElementById("savePasswordBtn").addEventListener("click", async () => {
+    const oldPass = document.getElementById("oldpass").value;
+    const newPass = document.getElementById("newpass").value;
+    const confirmPass = document.getElementById("confirmpass").value;
+    const username = "admin"; // or dynamically get from logged-in user
+
+    if (!oldPass || !newPass || !confirmPass) {
+        alert("Please fill in all fields");
+        return;
+    }
+
+    if (newPass !== confirmPass) {
+        alert("New password and confirmation do not match");
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/auth/change-password", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, oldPassword: oldPass, newPassword: newPass })
+        });
+
+        const result = await response.json();
+        alert(result.message || "Password updated!");
+    } catch (error) {
+        console.error("Error:", error);
+        alert("Error updating password");
+    }
+});
+
+  </script>
+  <script src="A-Nav.js"></script>
+  <script src="A-Search.js"></script>
+  <script src="A-Them.js"></script>
+  <script src="A-User.js"></script>
+</body>
+</html>
