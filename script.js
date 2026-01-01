@@ -1,23 +1,96 @@
-particlesJS("particles-js", {
-  particles: {
-    number: { value: 125},
-    color: { value: "#00ffff" },
-    shape: { type: "circle" },
-    opacity: { value: 0.6 },
-    size: { value: 3 },
-    line_linked: {
-      enable: true,
-      distance: 150,
-      color: "#00ffff",
-      opacity: 0.4,
-      width: 1,
-    },
-    move: {
-      enable: true,
-      speed: 2,
+// 3D Starfield Background
+const canvas = document.getElementById('particles-js');
+const ctx = canvas.getContext('2d');
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const centerX = canvas.width / 2;
+const centerY = canvas.height / 2;
+
+window.addEventListener('resize', () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  init3DStars();
+});
+
+// 3D Star with depth
+class Star3D {
+  constructor() {
+    this.x = (Math.random() - 0.5) * 2000;
+    this.y = (Math.random() - 0.5) * 2000;
+    this.z = Math.random() * 2000;
+    this.color = this.randomColor();
+  }
+
+  randomColor() {
+    const colors = ['#ffffffff', '#00aaffff'];
+    return colors[Math.floor(Math.random() * colors.length)];
+  }
+
+  update() {
+    this.z -= 2; // Move toward viewer
+
+    // Reset if star passes camera
+    if (this.z <= 0) {
+      this.z = 2000;
+      this.x = (Math.random() - 0.5) * 2000;
+      this.y = (Math.random() - 0.5) * 2000;
     }
   }
-});
+
+  draw() {
+    // Perspective projection
+    const scale = 1000 / this.z;
+    const x2d = this.x * scale + centerX;
+    const y2d = this.y * scale + centerY;
+    const size = scale * 3;
+
+    // Fade based on distance
+    const opacity = Math.min(1, (2000 - this.z) / 1000);
+
+    if (x2d >= 0 && x2d <= canvas.width && y2d >= 0 && y2d <= canvas.height) {
+      ctx.fillStyle = this.color;
+      ctx.globalAlpha = opacity;
+      ctx.beginPath();
+      ctx.arc(x2d, y2d, size, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+  }
+}
+
+// Initialize 3D stars
+const stars3D = [];
+
+function init3DStars() {
+  stars3D.length = 0;
+  for (let i = 0; i < 700; i++) {
+    stars3D.push(new Star3D());
+  }
+}
+
+init3DStars();
+
+function animate() {
+  // Dark space background with gradient
+  const gradient = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, canvas.width);
+  gradient.addColorStop(0, '#000000');
+  gradient.addColorStop(0.5, '#000000');
+  gradient.addColorStop(1, '#000000');
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Update and draw all stars
+  stars3D.forEach(star => {
+    star.update();
+    star.draw();
+  });
+
+  requestAnimationFrame(animate);
+}
+
+animate();
 
 function openModal(src) {
   document.getElementById("modalImg").src = src;
@@ -97,35 +170,35 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
-  const items = document.querySelectorAll('.timeline-item');
+const items = document.querySelectorAll('.timeline-item');
 
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('show');
-      }
-    });
-  }, {
-    threshold: 0.3
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+    }
   });
+}, {
+  threshold: 0.3
+});
 
-  items.forEach(item => {
-    observer.observe(item);
+items.forEach(item => {
+  observer.observe(item);
+});
+
+
+document.querySelectorAll('.footer-nav a').forEach(link => {
+  link.addEventListener('click', function (e) {
+    e.preventDefault();
+    const targetId = this.getAttribute('href');
+    const target = document.querySelector(targetId);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
   });
+});
 
-
-  document.querySelectorAll('.footer-nav a').forEach(link => {
-    link.addEventListener('click', function (e) {
-      e.preventDefault();
-      const targetId = this.getAttribute('href');
-      const target = document.querySelector(targetId);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
-      }
-    });
-  });
-
-  document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", () => {
 
   // Select ALL elements you want to animate
   const elements = document.querySelectorAll(".reveal");
