@@ -39,7 +39,7 @@ class Star3D {
   }
 
   update() {
-    this.z -= 1.2; // Move toward viewer
+   this.z -= 1.7; // Move toward viewer
 
     // Reset if star passes camera
     if (this.z <= 0) {
