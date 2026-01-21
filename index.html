@@ -14,13 +14,14 @@
   <link rel="icon" type="image/png" sizes="180x180" href="icon-180.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
 
   <!-- PWA Manifest -->
   <link rel="manifest" href="manifest.json" />
 
   <!-- Theme colors for mobile browsers -->
+  <meta name="theme-color" content="#00d4ff" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
 
@@ -57,11 +58,32 @@
 
 <body>
 
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <img src="logo.svg" alt="Logo">
+      </div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work Experience</a></li>
+        <li><a href="#skills">Programming Skills</a></li>
+        <li><a href="#certificates">Certificates</a></li>
+        <li><a href="#projects">My Projects</a></li>
+        <li><a href="#contact">Contact Me</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger">
+        <i class="fas fa-bars"></i>
+      </div>
+    </div>
+  </nav>
+
   <!-- Moving Background -->
   <canvas id="particles-js"></canvas>
 
   <!-- Header / Personal Info -->
-  <section class="header">
+  <section class="header" id="home">
     <div class="profile-photo" style="background-image: url('Arez-1.jpeg');"></div>
     <div class="info">
       <h1><span style="font-size: 60px;">Arez Dler</span></h1>
@@ -79,7 +101,7 @@
         <p><strong>Email : </strong> arezdler50@gmail.com</p>
         <p><strong>Phone : </strong> 0751 703 9790 </p>
         <p><strong>Location : </strong> Erbil - Mamostayani Zanko</p>
-        <p class="desc">I'm Currently Studying In a student at Lebanese French University from Kurdistan , I'm a
+        <p class="desc">I'm a student at Lebanese French University from Kurdistan , I'm a
           Computer Engineering student , I like new ideas and enjoy working in programming and design, working on
           creating the best projects and with the best quality</p>
       </div>
@@ -137,28 +159,10 @@
     <h2 class="section-title" id="projects">My Projects</h2>
     <div class="project-grid">
       <div class="project-image reveal">
-        <img src="Portfolio.png" alt="Portfolio Project" id="project1-image">
-        <div class="project-card">
-          <h3>Portfolio</h3>
-          <p>It's my personal portfolio website, click <b>View!</b></p>
-          <button onclick="window.open('https://Arez.netlify.app', '_self')">View</button>
-          <div class="tech-stack">
-            <div class="tech-row">
-              <span class="tech-badge">HTML</span>
-              <span class="tech-badge">CSS</span>
-              <span class="tech-badge">JavaScript</span>
-              <span class="tech-badge">Netlify</span>
-              <span class="tech-badge">GitHub</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="project-image reveal">
-        <img src="Arez~Flix.png" alt="Arez~Flix Project" id="project2-image">
-        <div class="project-card ">
+        <img src="Arez~Flix.png" alt="Arez~Flix Project" id="project1-image">
+        <div class="project-card " dir="rtl">
           <h3>Arez~Flix</h3>
-          <p>it's the best website for movie and series , <b style="color: red;">isn't finished yet</b> </p>
+          <p>ئارێز فلیکس باشترین و پێشکەوتووترین سەکۆی ئۆنلاینە بۆ سەیرکردنی نوێترین فیلم و زنجیرە جیهانییەکان بە بەرزترین کوالێتی. چێژ لە ئەزموونێکی سینەمایی ناوازە وەربگرە بە دیزاینێکی سەردەمیانە و خێرا.</p>
           <button>View</button>
           <div class="tech-stack">
             <div class="tech-row">
@@ -171,32 +175,28 @@
           </div>
         </div>
       </div>
-
       <div class="project-image reveal">
-        <img src="LFU~AI.png" alt="LFU~AI Project" id="project3-image">
-        <div class="project-card ">
-          <h3>LFU~AI</h3>
-          <p>it's powerfull AI if you got question ask my AI, click <b>View!</b></p>
-          <button onclick="window.open('https://lfu-ai.my', '_blank')">View</button>
+        <img src="PDF AI.png" alt="PDF AI Project" id="project2-image">
+        <div class="project-card " dir="rtl">
+          <h3>PDF AI</h3>
+          <p>وێبسایتی PDF AI بەهێزترین سەکۆیە بۆ شیکردنەوەی فایلەکانی PDF بە بەکارهێنانی زیرەکی دەستکرد. بە ئاسانی زانیارییەکان دەربهێنە و وەڵامی پرسیارەکانت لەناو هەر تێکستێکی ئاڵۆزدا بدۆزەرەوە.</p>
+          <button>View</button>
           <div class="tech-stack">
             <div class="tech-row">
-              <span class="tech-badge">HTML</span>
+              <span class="tech-badge">React</span>
               <span class="tech-badge">CSS</span>
-              <span class="tech-badge">JavaScript</span>
-              <span class="tech-badge">Python</span>
-              <span class="tech-badge">Railway</span>
-              <span class="tech-badge">Firebase</span>
-              <span class="tech-badge">OpenAI</span>
+              <span class="tech-badge">NodeJS</span>
+              <span class="tech-badge">ExpressJS</span>
+              <span class="tech-badge">MongoDB</span>
             </div>
           </div>
         </div>
       </div>
-
       <div class="project-image reveal">
-        <img src="Build~Computers.png" alt="Build~Computers Project" id="project4-image">
-        <div class="project-card ">
+        <img src="Build~Computers.png" alt="Build~Computers Project" id="project3-image">
+        <div class="project-card " dir="rtl">
           <h3>Build~Computers</h3>
-          <p>it's the best website for Buying Computer and supplises, click <b>View!</b></p>
+          <p>خەونەکانت بۆ بنیادنانی بەهێزترین کۆمپیوتەر لێرەوە دەست پێ دەکات! لە Build~Computers نوێترین پارچەی گەیمینگ، کارپێکردن، و هەموو کەرەستە پێویستەکان بە کوالێتییەکی جیهانی و نرخی گونجاو بەردەستە.</p>
           <button onclick="window.open('https://build-computer.vercel.app/', '_blank')">View</button>
           <div class="tech-stack">
             <div class="tech-row">
@@ -213,6 +213,25 @@
         </div>
       </div>
 
+      <div class="project-image reveal">
+        <img src="LFU~AI.png" alt="LFU~AI Project" id="project4-image">
+        <div class="project-card " dir="rtl">
+          <h3>LFU~AI</h3>
+          <p>وەڵامی هەموو پرسیارەکانت تەنها یەک هەنگاو دوورە! LFU~AI بەهێزترین سیستەمی زیرەکی دەستکردە کە بۆ هاوکاریکردنی تۆ پەرەی پێدراوە؛ ئێستا تاقی بکەرەوە و جیاوازییەکە ببینە.</p>
+          <button onclick="window.open('https://lfu-ai.my', '_blank')">View</button>
+          <div class="tech-stack">
+            <div class="tech-row">
+              <span class="tech-badge">HTML</span>
+              <span class="tech-badge">CSS</span>
+              <span class="tech-badge">JavaScript</span>
+              <span class="tech-badge">Python</span>
+              <span class="tech-badge">Railway</span>
+              <span class="tech-badge">Firebase</span>
+              <span class="tech-badge">OpenAI</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -383,14 +402,23 @@
         </div>
       </div>
 
-      <div class="skills-card reveal
-    ">
+      <div class="skills-card reveal">
         <img src="https://logo.svgcdn.com/logos/netlify.svg" alt="Netlify Logo"
           style="width:70px;height:50px;margin-bottom:10px;" />
         <h3 style="color: #00ffff">Netlify</h3>
         <p>Deploy Websites</p>
         <div class="bar">
           <div style="width:100%;background:#00ffff;height:100%;border-radius:4px;"></div>
+        </div>
+      </div>
+
+      <div class="skills-card reveal">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg" alt="Vercel Logo"
+          style="width:50px;height:50px;margin-bottom:10px;filter: invert(1);" />
+        <h3 style="color: #ffffff">Vercel</h3>
+        <p>Deploy Websites</p>
+        <div class="bar">
+          <div style="width:100%;background:#ffffff;height:100%;border-radius:4px;"></div>
         </div>
       </div>
     </div>
@@ -443,28 +471,28 @@
       <div class="contact-card">
         <i class="fas fa-phone-alt contact-icon" style="color: green;"></i>
         <div class="contact-info">
-          <strong style="margin-bottom: 5px; margin-left: 40%; ">Phone</strong>
-          <p>0751 703 7970</p>
+          <strong>Phone</strong>
+          <a href="tel:+9647517039790" target="_blank">0751 703 7970</a>
         </div>
       </div>
       <div class="contact-card">
         <i class="fab fa-whatsapp contact-icon" style="color: green;"></i>
         <div class="contact-info">
-          <strong style="margin-bottom: 5px; margin-left: 30%;">WhatsApp</strong>
+          <strong>WhatsApp</strong>
           <a href="https://wa.me/+9647517039790" target="_blank">0751 703 7970</a>
         </div>
       </div>
       <div class="contact-card">
         <i class="fab fa-facebook contact-icon" style="color: rgb(8, 73, 215);"></i>
         <div class="contact-info">
-          <strong style="margin-bottom: 5px; margin-left: 30%;">Facebook</strong>
+          <strong>Facebook</strong>
           <a href="https://www.facebook.com/share/171geDUjQZ/?mibextid=wwXIfr" target="_blank">Arez</a>
         </div>
       </div>
       <div class="contact-card">
         <i class="fab fa-telegram contact-icon" style="color: rgb(0, 161, 236);"></i>
         <div class="contact-info">
-          <strong style="margin-bottom: 5px; margin-left: 30%;">Telegram </strong>
+          <strong>Telegram </strong>
           <a href="https://t.me/Arezzzzzz" target="_blank">Arez</a>
         </div>
       </div>
@@ -474,15 +502,7 @@
 
   <footer class="portfolio-footer">
     <div class="footer-content">
-      <ul class="footer-nav">
-        <li><a href="#about">About</a></li>
-        <li><a href="#work">Work Experience</a></li>
-        <li><a href="#skills">Programming Skills</a></li>
-        <li><a href="#certificates">Certificates</a></li>
-        <li><a href="#projects">My Projects</a></li>
-        <li><a href="#contact">Contact Me</a></li>
-      </ul>
-      <p>&copy; 2025 Arez Dler | All rights reserved <br> Version - 1.4</p>
+      <p>&copy; 2025 Arez Dler | All rights reserved <br> Version - 1.5 </p>
     </div>
   </footer>
 
@@ -490,10 +510,3 @@
 </body>
 
 </html>
-
-
-
-
-
-
-
