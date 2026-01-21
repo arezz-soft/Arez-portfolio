@@ -5,13 +5,23 @@ const ctx = canvas.getContext('2d');
 canvas.width = window.innerWidth;
 canvas.height = window.innerHeight;
 
-const centerX = canvas.width / 2;
-const centerY = canvas.height / 2;
+let centerX = canvas.width / 2;
+let centerY = canvas.height / 2;
+
+let lastWidth = window.innerWidth;
 
 window.addEventListener('resize', () => {
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
-  init3DStars();
+  centerX = canvas.width / 2;
+  centerY = canvas.height / 2;
+
+  // Only re-initialize stars if width changes significantly (e.g. orientation change)
+  // This prevents the "glitch" jump when mobile browser address bars toggle.
+  if (Math.abs(window.innerWidth - lastWidth) > 50) {
+    init3DStars();
+    lastWidth = window.innerWidth;
+  }
 });
 
 // 3D Star with depth
@@ -29,7 +39,7 @@ class Star3D {
   }
 
   update() {
-    this.z -= 2; // Move toward viewer
+    this.z -= 1.2; // Move toward viewer
 
     // Reset if star passes camera
     if (this.z <= 0) {
