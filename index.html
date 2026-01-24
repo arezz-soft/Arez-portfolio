@@ -62,15 +62,15 @@
   <nav class="navbar">
     <div class="nav-container">
       <div class="nav-logo">
-        <img src="logo.svg" alt="Logo">
+      <a href="#home"> <img src="logo.svg" alt="Logo"></a> 
       </div>
       <ul class="nav-links">
         <li><a href="#home">Home</a></li>
         <li><a href="#about">About</a></li>
-        <li><a href="#work">Work Experience</a></li>
-        <li><a href="#skills">Programming Skills</a></li>
+        <li><a href="#work">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
         <li><a href="#certificates">Certificates</a></li>
-        <li><a href="#projects">My Projects</a></li>
         <li><a href="#contact">Contact Me</a></li>
       </ul>
       <div class="hamburger" id="hamburger">
@@ -84,26 +84,34 @@
 
   <!-- Header / Personal Info -->
   <section class="header" id="home">
-    <div class="profile-photo" style="background-image: url('Arez-1.jpeg');"></div>
     <div class="info">
-      <h1><span style="font-size: 60px;">Arez Dler</span></h1>
-      <p> Founder | Developer | Designer <br> Full-Stack Builder</p>
+      <h1 class="name">Arez Dler</h1>
+      <div class="tagline">
+        <span class="static-text">Build</span>
+        <span class="typewriter" id="typewriter"></span>
+      </div>
+      <p class="roles">Founder | Developer | Designer <br> Full-Stack Builder</p>
     </div>
   </section>
 
   <!-- About Me Section -->
   <section class="about" id="about">
     <div class="about-container">
-      <div class="about-text">
-        <h2 class="section-title">About Me</h2>
-        <p><strong>Name : </strong> Arez Dler Qader</p>
-        <p><strong>Occupation : </strong> Computer Engineer </p>
-        <p><strong>Email : </strong> arezdler50@gmail.com</p>
-        <p><strong>Phone : </strong> 0751 703 9790 </p>
-        <p><strong>Location : </strong> Erbil - Mamostayani Zanko</p>
-        <p class="desc">I'm a student at Lebanese French University from Kurdistan , I'm a
-          Computer Engineering student , I like new ideas and enjoy working in programming and design, working on
-          creating the best projects and with the best quality</p>
+      <div class="about-image">
+        <img src="Arezzz.jpg" alt="Arez Dler">
+      </div>
+      <div class="about-content">
+        <h2 class="about-main-title">My <span>PROFILE 👨‍💻</span></h2>
+        <p class="about-description">
+          My name is Arez Dler Qader, a 21-year-old Computer Engineer from Erbil, Kurdistan.
+          I specialize in software development with strong skills in both frontend and backend technologies ,
+          problem-solving.
+        <p class="about-description">I enjoy building practical projects, learning new technologies,
+          and continuously improving my skills in both frontend and backend development. I am always motivated to
+          explore innovative solutions and grow as a professional
+          in the field of computer engineering. For collaboration or inquiries
+        </p>
+
       </div>
     </div>
   </section>
@@ -162,15 +170,16 @@
         <img src="Arez~Flix.png" alt="Arez~Flix Project" id="project1-image">
         <div class="project-card " dir="rtl">
           <h3>Arez~Flix</h3>
-          <p>ئارێز فلیکس باشترین و پێشکەوتووترین سەکۆی ئۆنلاینە بۆ سەیرکردنی نوێترین فیلم و زنجیرە جیهانییەکان بە بەرزترین کوالێتی. چێژ لە ئەزموونێکی سینەمایی ناوازە وەربگرە بە دیزاینێکی سەردەمیانە و خێرا.</p>
-          <button>View</button>
+          <p>ئارێز فلیکس باشترین و پێشکەوتووترین سەکۆی ئۆنلاینە بۆ سەیرکردنی نوێترین فیلم و زنجیرە جیهانییەکان بە
+            بەرزترین کوالێتی. چێژ لە ئەزموونێکی سینەمایی ناوازە وەربگرە بە دیزاینێکی سەردەمیانە و خێرا.</p>
+          <button><i class="fa fa-code"></i> View Project </button>
           <div class="tech-stack">
             <div class="tech-row">
-              <span class="tech-badge">React</span>
-              <span class="tech-badge">CSS</span>
-              <span class="tech-badge">NodeJS</span>
-              <span class="tech-badge">ExpressJS</span>
               <span class="tech-badge">MongoDB</span>
+              <span class="tech-badge">ExpressJS</span>
+              <span class="tech-badge">NodeJS</span>
+              <span class="tech-badge">CSS</span>
+              <span class="tech-badge">React</span>
             </div>
           </div>
         </div>
@@ -179,15 +188,17 @@
         <img src="PDF AI.png" alt="PDF AI Project" id="project2-image">
         <div class="project-card " dir="rtl">
           <h3>PDF AI</h3>
-          <p>وێبسایتی PDF AI بەهێزترین سەکۆیە بۆ شیکردنەوەی فایلەکانی PDF بە بەکارهێنانی زیرەکی دەستکرد. بە ئاسانی زانیارییەکان دەربهێنە و وەڵامی پرسیارەکانت لەناو هەر تێکستێکی ئاڵۆزدا بدۆزەرەوە.</p>
-          <button>View</button>
+          <p>وێبسایتی PDF AI بەهێزترین سەکۆیە بۆ شیکردنەوەی فایلەکانی PDF بە بەکارهێنانی زیرەکی دەستکرد. بە ئاسانی
+            زانیارییەکان دەربهێنە و وەڵامی پرسیارەکانت لەناو هەر تێکستێکی ئاڵۆزدا بدۆزەرەوە.</p>
+          <button><i class="fa fa-code"></i> View Project </button>
           <div class="tech-stack">
             <div class="tech-row">
-              <span class="tech-badge">React</span>
-              <span class="tech-badge">CSS</span>
-              <span class="tech-badge">NodeJS</span>
-              <span class="tech-badge">ExpressJS</span>
+              <span class="tech-badge">Google AI</span>
               <span class="tech-badge">MongoDB</span>
+              <span class="tech-badge">ExpressJS</span>
+              <span class="tech-badge">NodeJS</span>
+              <span class="tech-badge">CSS</span>
+              <span class="tech-badge">React</span>
             </div>
           </div>
         </div>
@@ -196,18 +207,20 @@
         <img src="Build~Computers.png" alt="Build~Computers Project" id="project3-image">
         <div class="project-card " dir="rtl">
           <h3>Build~Computers</h3>
-          <p>خەونەکانت بۆ بنیادنانی بەهێزترین کۆمپیوتەر لێرەوە دەست پێ دەکات! لە Build~Computers نوێترین پارچەی گەیمینگ، کارپێکردن، و هەموو کەرەستە پێویستەکان بە کوالێتییەکی جیهانی و نرخی گونجاو بەردەستە.</p>
-          <button onclick="window.open('https://build-computer.vercel.app/', '_blank')">View</button>
+          <p>خەونەکانت بۆ بنیادنانی بەهێزترین کۆمپیوتەر لێرەوە دەست پێ دەکات! لە Build~Computers نوێترین پارچەی گەیمینگ،
+            کارپێکردن، و هەموو کەرەستە پێویستەکان بە کوالێتییەکی جیهانی و نرخی گونجاو بەردەستە.</p>
+          <button onclick="window.open('https://build-computer.vercel.app/', '_blank')"><i class="fa fa-code"></i> View
+            Project </button>
           <div class="tech-stack">
             <div class="tech-row">
-              <span class="tech-badge">NextJS</span>
-              <span class="tech-badge">React</span>
-              <span class="tech-badge">CSS</span>
-              <span class="tech-badge">NodeJS</span>
-              <span class="tech-badge">ExpressJS</span>
-              <span class="tech-badge">Vercel</span>
-              <span class="tech-badge">Git</span>
               <span class="tech-badge">GitHub</span>
+              <span class="tech-badge">Git</span>
+              <span class="tech-badge">Vercel</span>
+              <span class="tech-badge">ExpressJS</span>
+              <span class="tech-badge">NodeJS</span>
+              <span class="tech-badge">CSS</span>
+              <span class="tech-badge">React</span>
+              <span class="tech-badge">NextJS</span>
             </div>
           </div>
         </div>
@@ -217,17 +230,18 @@
         <img src="LFU~AI.png" alt="LFU~AI Project" id="project4-image">
         <div class="project-card " dir="rtl">
           <h3>LFU~AI</h3>
-          <p>وەڵامی هەموو پرسیارەکانت تەنها یەک هەنگاو دوورە! LFU~AI بەهێزترین سیستەمی زیرەکی دەستکردە کە بۆ هاوکاریکردنی تۆ پەرەی پێدراوە؛ ئێستا تاقی بکەرەوە و جیاوازییەکە ببینە.</p>
-          <button onclick="window.open('https://lfu-ai.my', '_blank')">View</button>
+          <p>وەڵامی هەموو پرسیارەکانت تەنها یەک هەنگاو دوورە! LFU~AI بەهێزترین سیستەمی زیرەکی دەستکردە کە بۆ
+            هاوکاریکردنی تۆ پەرەی پێدراوە؛ ئێستا تاقی بکەرەوە و جیاوازییەکە ببینە.</p>
+          <button onclick="window.open('https://lfu-ai.my', '_blank')"><i class="fa fa-code"></i> View Project </button>
           <div class="tech-stack">
             <div class="tech-row">
-              <span class="tech-badge">HTML</span>
-              <span class="tech-badge">CSS</span>
-              <span class="tech-badge">JavaScript</span>
-              <span class="tech-badge">Python</span>
-              <span class="tech-badge">Railway</span>
-              <span class="tech-badge">Firebase</span>
               <span class="tech-badge">OpenAI</span>
+              <span class="tech-badge">Firebase</span>
+              <span class="tech-badge">Railway</span>
+              <span class="tech-badge">Python</span>
+              <span class="tech-badge">JavaScript</span>
+              <span class="tech-badge">CSS</span>
+              <span class="tech-badge">HTML</span>
             </div>
           </div>
         </div>
@@ -469,14 +483,22 @@
     <h2 class="section-title">Contact Me</h2>
     <div class="contact-container">
       <div class="contact-card">
-        <i class="fas fa-phone-alt contact-icon" style="color: green;"></i>
+        <i class="fas fa-envelope contact-icon" style="color: rgb(255, 255, 255);"></i>
+        <div class="contact-info">
+          <strong>Email</strong>
+          <a href="mailto:arezdler50@gmail.com" target="_blank" id="email">arezdler50@gmail.com</a>
+          <a href="mailto:arezdler50@gmail.com" target="_blank" id="Phone">ArezDler</a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <i class="fas fa-phone-alt contact-icon" style="color: rgb(0, 195, 0);"></i>
         <div class="contact-info">
           <strong>Phone</strong>
           <a href="tel:+9647517039790" target="_blank">0751 703 7970</a>
         </div>
       </div>
       <div class="contact-card">
-        <i class="fab fa-whatsapp contact-icon" style="color: green;"></i>
+        <i class="fab fa-whatsapp contact-icon" style="color: rgb(0, 195, 0);"></i>
         <div class="contact-info">
           <strong>WhatsApp</strong>
           <a href="https://wa.me/+9647517039790" target="_blank">0751 703 7970</a>
@@ -496,13 +518,27 @@
           <a href="https://t.me/Arezzzzzz" target="_blank">Arez</a>
         </div>
       </div>
+      <div class="contact-card">
+        <i class="fab fa-linkedin contact-icon" style="color: rgb(0, 59, 236);"></i>
+        <div class="contact-info">
+          <strong>Linkedin </strong>
+          <a href="https://www.linkedin.com/in/arez-software" target="_blank">Arez</a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <i class="fab fa-github contact-icon" style="color: rgb(255, 255, 255);"></i>
+        <div class="contact-info">
+          <strong>Github </strong>
+          <a href="https://github.com/arezz-soft" target="_blank">Arez</a>
+        </div>
+      </div>
     </div>
   </section>
 
 
   <footer class="portfolio-footer">
     <div class="footer-content">
-      <p>&copy; 2025 Arez Dler | All rights reserved <br> Version - 1.5 </p>
+      <p>&copy; 2025 Arez Dler | All rights reserved <br> Version - 1.5</p>
     </div>
   </footer>
 
