@@ -39,7 +39,7 @@ class Star3D {
   }
 
   update() {
-   this.z -= 1.7; // Move toward viewer
+    this.z -= 1.7; // Move toward viewer
 
     // Reset if star passes camera
     if (this.z <= 0) {
@@ -288,4 +288,44 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+});
+
+// Typewriter Effect
+const typewriterElement = document.getElementById('typewriter');
+const phrases = ['Better work', 'Fast', 'Modern Design', 'Creative Work', 'Responsive Design', 'Innovative' , 'Professional'];
+let phraseIndex = 0;
+let charIndex = 0;
+let isDeleting = false;
+let typingSpeed = 150;
+
+function typeWriter() {
+  const currentPhrase = phrases[phraseIndex];
+
+  if (isDeleting) {
+    typewriterElement.textContent = currentPhrase.substring(0, charIndex - 1);
+    charIndex--;
+    typingSpeed = 50;
+  } else {
+    typewriterElement.textContent = currentPhrase.substring(0, charIndex + 1);
+    charIndex++;
+    typingSpeed = 150;
+  }
+
+  if (!isDeleting && charIndex === currentPhrase.length) {
+    // Pause at end of phrase
+    typingSpeed = 2000;
+    isDeleting = true;
+  } else if (isDeleting && charIndex === 0) {
+    // Move to next phrase
+    isDeleting = false;
+    phraseIndex = (phraseIndex + 1) % phrases.length;
+    typingSpeed = 500;
+  }
+
+  setTimeout(typeWriter, typingSpeed);
+}
+
+// Start typewriter on page load
+document.addEventListener('DOMContentLoaded', () => {
+  setTimeout(typeWriter, 1000);
 });
