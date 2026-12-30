@@ -102,33 +102,15 @@ function animate() {
 
 animate();
 
-function openModal(src) {
-  document.getElementById("modalImg").src = src;
-  document.getElementById("certModal").style.display = "flex";
+
+function openModal(imageSrc) {
+    document.getElementById("modalImg").src = imageSrc;
+    document.getElementById("certModal").style.display = "flex";
 }
 
 function closeModal() {
-  document.getElementById("certModal").style.display = "none";
+    document.getElementById("certModal").style.display = "none";
 }
-
-
-document.addEventListener("DOMContentLoaded", () => {
-  const bars = document.querySelectorAll('.bar');
-
-  const observer = new IntersectionObserver((entries, obs) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('show-bar');
-        obs.unobserve(entry.target); // Only once
-      }
-    });
-  }, { threshold: 0.3 });
-
-  bars.forEach(bar => {
-    observer.observe(bar);
-  });
-});
-
 
 
 
@@ -292,7 +274,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Typewriter Effect
 const typewriterElement = document.getElementById('typewriter');
-const phrases = ['Better work', 'Fast', 'Modern Design', 'Creative Work', 'Responsive Design', 'Innovative' , 'Professional'];
+const phrases = ['Better work', 'Fast', 'Modern Design', 'Creative Work', 'Responsive Design', 'Innovative', 'Professional'];
 let phraseIndex = 0;
 let charIndex = 0;
 let isDeleting = false;
@@ -329,3 +311,42 @@ function typeWriter() {
 document.addEventListener('DOMContentLoaded', () => {
   setTimeout(typeWriter, 1000);
 });
+
+
+
+/* =================================
+   WHATSAPP CONTACT FORM
+================================= */
+
+const whatsappForm = document.getElementById("whatsapp-form");
+
+whatsappForm.addEventListener("submit", function (e) {
+
+  e.preventDefault();
+
+  // Replace with your actual WhatsApp number
+  const phoneNumber = "9647517039790";
+
+  // Get customer information
+  const name = document.getElementById("customer-name").value.trim();
+
+  const message = document.getElementById("customer-message").value.trim();
+
+  // Create WhatsApp message
+  const whatsappMessage =
+    `Hello Arez! 👋
+
+Name: ${name}
+
+Message:
+${message}`;
+
+  // Create WhatsApp URL
+  const whatsappURL =
+    `https://wa.me/${phoneNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+
+  // Open WhatsApp
+  window.open(whatsappURL, "_blank");
+
+});
+
